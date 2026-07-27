@@ -402,6 +402,31 @@
   text-decoration: none;
 }
 
+.lm-instructor__protocol-skip {
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f766e;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  cursor: pointer;
+}
+
+.lm-instructor__protocol-skip:hover:not(:disabled) {
+  color: #115e59;
+}
+
+.lm-instructor__protocol-skip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
 .lm-instructor__step-meta {
   font-size: 0.72rem;
   font-weight: 650;

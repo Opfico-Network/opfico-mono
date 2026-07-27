@@ -1078,6 +1078,16 @@ export function LiveInstructor({
                 Explore on my own
               </button>
             ) : null}
+            {sandboxSession && onContinueProtocol ? (
+              <button
+                type="button"
+                className="lm-instructor__protocol-skip"
+                onClick={() => onContinueProtocol()}
+                disabled={filling || deskSyncing}
+              >
+                Done with Manager — Protocol
+              </button>
+            ) : null}
           </div>
           <button
             type="button"

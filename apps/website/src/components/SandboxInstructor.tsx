@@ -34,14 +34,14 @@ const MANAGER_BEATS: Beat[] = [
     id: 'hello',
     kicker: 'Live instructor',
     say: "I'll walk you through Opfico live — Manager first (demand), then Protocol (supply). Short and hands-on.",
-    tip: 'About a minute to your first desk.',
+    tip: 'Start with Manager — or skip to Protocol anytime.',
     nextLabel: 'Show me the path',
   },
   {
     id: 'map',
     kicker: 'Two products',
     say: 'Liquidity Manager is for operators who need liquidity. Liquidity Protocol is for makers who supply it.',
-    tip: 'Demand before supply — Manager unlocks Protocol.',
+    tip: 'Recommended: Manager first. You can jump to Protocol whenever you want.',
     nextLabel: 'How do I sign in?',
   },
   {
@@ -163,6 +163,7 @@ export function SandboxInstructor() {
           ? 'Demand desk complete — quick module hop done.'
           : 'Procure, route, and monitor liquidity.',
         icon: Layers3,
+        selectable: !protocolPhase,
       },
       {
         key: 'protocol',
@@ -172,10 +173,13 @@ export function SandboxInstructor() {
         highlighted:
           protocolPhase &&
           (beat.id === 'protocol-why' || beat.id === 'protocol-go'),
-        locked: !protocolPhase,
+        locked: false,
         done: false,
-        text: 'Discover demand and earn as a maker.',
+        text: protocolPhase
+          ? 'Discover demand and earn as a maker.'
+          : 'Skip ahead anytime — maker desk.',
         icon: Globe2,
+        selectable: !protocolPhase,
       },
     ],
     [beat.id, protocolPhase],
@@ -187,6 +191,28 @@ export function SandboxInstructor() {
 
   function back() {
     setIndex((current) => Math.max(current - 1, 0));
+  }
+
+  function goToProtocolPhase() {
+    setProtocolPhase(true);
+    setIndex(0);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('next', 'protocol');
+      url.searchParams.set('from', 'manager');
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+
+  function goToManagerPhase() {
+    setProtocolPhase(false);
+    setIndex(0);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('next');
+      url.searchParams.delete('from');
+      window.history.replaceState({}, '', url.pathname + (url.search || ''));
+    }
   }
 
   return (
@@ -251,6 +277,7 @@ export function SandboxInstructor() {
         >
           {products.map((product) => {
             const Icon = product.icon;
+            const interactive = product.selectable;
             return (
               <article
                 key={product.key}
@@ -258,12 +285,26 @@ export function SandboxInstructor() {
                   'sandbox-coach__product',
                   product.highlighted ? 'is-spotlight' : '',
                   product.active ? 'is-active' : '',
-                  product.locked ? 'is-locked' : '',
                   product.done ? 'is-done' : '',
+                  interactive ? 'is-pickable' : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}
               >
+                {interactive ? (
+                  <button
+                    type="button"
+                    className="sandbox-coach__product-hit"
+                    onClick={() =>
+                      product.key === 'protocol' ? goToProtocolPhase() : goToManagerPhase()
+                    }
+                    aria-label={
+                      product.key === 'protocol'
+                        ? 'Skip to Liquidity Protocol'
+                        : 'Stay on Liquidity Manager path'
+                    }
+                  />
+                ) : null}
                 <span className="sandbox-coach__product-icon" aria-hidden="true">
                   <Icon size={18} strokeWidth={1.75} />
                 </span>
@@ -276,8 +317,8 @@ export function SandboxInstructor() {
                   <span className="sandbox-coach__pointer">Done</span>
                 ) : product.highlighted ? (
                   <span className="sandbox-coach__pointer">Start here</span>
-                ) : product.locked ? (
-                  <span className="sandbox-coach__later">Later</span>
+                ) : product.key === 'protocol' && !protocolPhase ? (
+                  <span className="sandbox-coach__pointer is-skip">Skip anytime</span>
                 ) : null}
               </article>
             );
@@ -313,15 +354,34 @@ export function SandboxInstructor() {
         ) : null}
 
         <div className="sandbox-coach__actions">
-          {index > 0 && !isLaunch ? (
-            <button type="button" className="sandbox-coach__ghost" onClick={back}>
-              Back
-            </button>
-          ) : (
-            <Link href="/" className="sandbox-coach__ghost">
-              Exit to home
-            </Link>
-          )}
+          <div className="sandbox-coach__actions-left">
+            {index > 0 && !isLaunch ? (
+              <button type="button" className="sandbox-coach__ghost" onClick={back}>
+                Back
+              </button>
+            ) : (
+              <Link href="/" className="sandbox-coach__ghost">
+                Exit to home
+              </Link>
+            )}
+            {!protocolPhase ? (
+              <button
+                type="button"
+                className="sandbox-coach__skip"
+                onClick={goToProtocolPhase}
+              >
+                Done with Manager — show Protocol
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="sandbox-coach__skip"
+                onClick={goToManagerPhase}
+              >
+                Back to Manager path
+              </button>
+            )}
+          </div>
 
           {!isLaunch ? (
             <button type="button" className="btn-primary sandbox-coach__next" onClick={advance}>
@@ -379,6 +439,15 @@ export function SandboxInstructor() {
             </li>
           ))}
         </ol>
+        {!protocolPhase ? (
+          <button
+            type="button"
+            className="sandbox-coach__rail-skip"
+            onClick={goToProtocolPhase}
+          >
+            Skip to Protocol →
+          </button>
+        ) : null}
         <div className="sandbox-coach__rail-note">
           <strong>Now</strong>
           <p>{beat.say}</p>

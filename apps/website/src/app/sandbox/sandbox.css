@@ -267,6 +267,7 @@
   position: absolute;
   top: 0.65rem;
   right: 0.65rem;
+  z-index: 2;
   padding: 0.15rem 0.45rem;
   border-radius: 3px;
   font-size: 0.68rem;
@@ -279,6 +280,31 @@
   color: #fff;
   background: var(--opfico-red);
   animation: sandbox-nudge 1.8s ease infinite;
+}
+
+.sandbox-coach__pointer.is-skip {
+  background: #0f766e;
+  animation: none;
+}
+
+.sandbox-coach__product.is-pickable {
+  cursor: pointer;
+}
+
+.sandbox-coach__product.is-pickable:hover {
+  border-color: color-mix(in srgb, var(--opfico-red) 35%, #e2e8f0);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.sandbox-coach__product-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .sandbox-coach__later {
@@ -336,6 +362,13 @@
   margin-top: 0.25rem;
 }
 
+.sandbox-coach__actions-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .sandbox-coach__ghost {
   display: inline-flex;
   align-items: center;
@@ -355,6 +388,35 @@
 .sandbox-coach__ghost:hover {
   border-color: #d1d5db;
   color: #111827;
+}
+
+.sandbox-coach__skip,
+.sandbox-coach__rail-skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid color-mix(in srgb, #0f766e 28%, #e2e8f0);
+  border-radius: 3px;
+  background: color-mix(in srgb, #0f766e 6%, #fff);
+  color: #0f766e;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sandbox-coach__skip:hover,
+.sandbox-coach__rail-skip:hover {
+  background: color-mix(in srgb, #0f766e 12%, #fff);
+  border-color: #0f766e;
+}
+
+.sandbox-coach__rail-skip {
+  width: 100%;
+  justify-content: center;
 }
 
 .sandbox-coach__next {
