@@ -25,7 +25,7 @@ import {
   markSandboxSession,
   SANDBOX_DEMO,
 } from '../sandbox/demo';
-import { DOCS_APP_URL, WEBSITE_URL } from '../urls';
+import { DOCS_APP_URL, PROTOCOL_SANDBOX_URL, PROTOCOL_DESK_URL, WEBSITE_URL } from '../urls';
 
 type LocationState = {
   resetComplete?: boolean;
@@ -243,6 +243,10 @@ export function LoginPage() {
               New to Opfico ? <Link to="/signup">Create New Account</Link>
             </p>
           )}
+          <p>
+            Maker side?{' '}
+            <a href={sandbox ? PROTOCOL_SANDBOX_URL : PROTOCOL_DESK_URL}>Open Liquidity Protocol</a>
+          </p>
           <p>
             Need Help ? <a href={`${DOCS_APP_URL}/help/accounts`}>Visit Help Center</a>
           </p>

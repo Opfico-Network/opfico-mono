@@ -23,6 +23,7 @@ import {
 } from '../components/ProtocolInstructor';
 import type { NotificationNavTarget } from '../components/desk/NotificationsPanel';
 import { ProtocolPageHeader } from '../components/desk/ProtocolPageHeader';
+import { DeskSwitch } from '../components/desk/DeskSwitch';
 import { ProtocolRail } from '../components/desk/ProtocolRail';
 import { ProtocolSidebar } from '../components/desk/ProtocolSidebar';
 import { Preloader, ViewStage } from '../components/desk/LoadingPrimitives';
@@ -44,7 +45,7 @@ import { SettingsView } from '../desk/SettingsView';
 import { TradingView } from '../desk/TradingView';
 import { WalletView } from '../desk/WalletView';
 import { DeskProvider, useDesk, type DeskNavId } from '../domain/DeskContext';
-import { StatusProvider } from '../status/StatusContext';
+import { StatusProvider, useOptionalStatus } from '../status/StatusContext';
 import { NetworkPulseProvider } from '../live/NetworkPulseContext';
 import { MakersForumProvider } from '../live/MakersForumContext';
 import {
@@ -57,7 +58,11 @@ import {
   markInstructorDismissed,
   markSandboxSession,
 } from '../sandbox/demo';
-import { WEBSITE_SANDBOX_URL } from '../urls';
+import {
+  MANAGER_DESK_URL,
+  MANAGER_SANDBOX_URL,
+  WEBSITE_SANDBOX_URL,
+} from '../urls';
 import '@opfico/lm-desk.css';
 import '../styles/protocol-desk.css';
 
@@ -199,8 +204,16 @@ function DeskBody({
   onInstructorDismiss: () => void;
   onInstructorResume: () => void;
 }) {
-  const { activeNav, setActiveNav, openProfile, commitWizardOfferId } = useDesk();
+  const { activeNav, setActiveNav, openProfile, commitWizardOfferId, closeExecTerminal } =
+    useDesk();
+  const status = useOptionalStatus();
   const header = PAGE_HEADERS[activeNav];
+  const sandbox = isSandboxSession();
+
+  useEffect(() => {
+    if (!instructorOpen) return;
+    closeExecTerminal();
+  }, [instructorOpen, closeExecTerminal, activeNav]);
 
   function handleNotifyNavigate(target: NotificationNavTarget) {
     if (target === 'profile') {
@@ -208,6 +221,21 @@ function DeskBody({
       return;
     }
     setActiveNav(target);
+  }
+
+  function farewellAndDismiss() {
+    onInstructorDismiss();
+    status?.push({
+      tone: 'success',
+      title: 'You’re free on the desk',
+      detail: 'Guide, Sandbox, and Manager↔Protocol stay in the float anytime.',
+      durationMs: 5200,
+    });
+  }
+
+  function doneWithProtocol() {
+    onInstructorDismiss();
+    window.location.assign(WEBSITE_SANDBOX_URL);
   }
 
   const view: Record<DeskNavId, ReactNode> = {
@@ -234,7 +262,7 @@ function DeskBody({
   };
 
   return (
-    <div className="lm-shell">
+    <div className={['lm-shell', instructorOpen ? 'is-coach-active' : ''].filter(Boolean).join(' ')}>
       <Preloader
         open={booting}
         label="Loading Liquidity Protocol"
@@ -256,7 +284,6 @@ function DeskBody({
           walletAddress={wallet.address}
           walletName={wallet.walletName}
           onDisconnect={onDisconnect}
-          sandboxHref={isSandboxSession() ? WEBSITE_SANDBOX_URL : null}
           onNotifyNavigate={handleNotifyNavigate}
         />
         <div className="lm-workspace">
@@ -270,21 +297,38 @@ function DeskBody({
             </div>
           </section>
           <ProtocolRail activeNav={activeNav} onNavigate={setActiveNav} />
-          <div className="pp-floor-chrome">
-            <ExecutionTerminal />
+          <div className="pp-floor-chrome" aria-hidden={instructorOpen || undefined}>
+            <ExecutionTerminal coachLock={instructorOpen} />
             <NetworkPulseStrip density="float" />
           </div>
         </div>
       </div>
       {commitWizardOfferId ? <CommitWizard /> : null}
       <StatusToasts />
+      <DeskSwitch
+        here="protocol"
+        otherHref={sandbox ? MANAGER_SANDBOX_URL : MANAGER_DESK_URL}
+        otherLabel="Manager"
+        sandboxHref={WEBSITE_SANDBOX_URL}
+        onGuide={() => {
+          if (instructorOpen) return;
+          onInstructorResume();
+        }}
+        guideLabel={instructorOpen ? 'Guiding…' : 'Guide'}
+        guideActive={instructorOpen}
+      />
       <ProtocolInstructor
         open={instructorOpen && !booting}
         beats={DASHBOARD_BEATS}
+        activeNav={activeNav}
         onNavigate={setActiveNav}
-        onDismiss={onInstructorDismiss}
-        showResumeFab={isSandboxSession() && !instructorOpen}
+        onDismiss={farewellAndDismiss}
+        onExploreFree={farewellAndDismiss}
+        onDoneProtocol={doneWithProtocol}
+        showResumeFab={false}
         onResume={onInstructorResume}
+        managerHref={sandbox ? MANAGER_SANDBOX_URL : MANAGER_DESK_URL}
+        sandboxHref={WEBSITE_SANDBOX_URL}
       />
     </div>
   );

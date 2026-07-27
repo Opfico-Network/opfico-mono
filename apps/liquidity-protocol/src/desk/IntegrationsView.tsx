@@ -180,7 +180,7 @@ export function IntegrationsView() {
   }
 
   return (
-    <div className="pp-view pp-adapter-store">
+    <div className="pp-view pp-adapter-store" data-protocol-tour="dash-integrations">
       <header className="pp-adapter-store__command">
         <div className="pp-adapter-store__who">
           <strong>Adapter Store</strong>

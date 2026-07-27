@@ -6127,6 +6127,87 @@ html:has(.lm-shell) #root {
   flex: 0 0 auto;
 }
 
+.desk-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.14rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 999px;
+  background: #1e293b;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+  flex-shrink: 0;
+}
+
+.desk-switch--float {
+  position: fixed;
+  right: 1.1rem;
+  left: auto;
+  bottom: 1.1rem;
+  z-index: 95;
+  pointer-events: auto;
+  max-width: calc(100vw - 1.5rem);
+}
+
+.desk-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  margin: 0;
+  padding: 0.32rem 0.48rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.desk-switch__btn:hover {
+  background: rgba(248, 250, 252, 0.1);
+  color: #f8fafc;
+}
+
+.desk-switch__btn.is-active {
+  background: rgba(255, 59, 48, 0.2);
+  color: #fda4a4;
+}
+
+.desk-switch__btn--swap {
+  padding-inline: 0.42rem 0.5rem;
+}
+
+.desk-switch__btn--swap strong {
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.desk-switch__here {
+  color: #94a3b8;
+  font-weight: 650;
+}
+
+.lm-instructor__explore.is-emphasis {
+  color: var(--opfico-red, #ff3b30);
+  font-weight: 750;
+}
+
+@media (max-width: 720px) {
+  .desk-switch--float {
+    right: 0.55rem;
+    left: auto;
+  }
+
+  .desk-switch__here {
+    display: none;
+  }
+}
+
 .lm-page-header__standards,
 .lm-page-header__lab {
   display: inline-flex;

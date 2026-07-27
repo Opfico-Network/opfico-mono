@@ -3814,7 +3814,7 @@ export function RouterConfigView({
     apply: () => void | Promise<void>;
   };
 
-  async function typeInto(setter: (value: string) => void, value: string, msPerChar = 58) {
+  async function typeInto(setter: (value: string) => void, value: string, msPerChar = 12) {
     setter('');
     for (let i = 1; i <= value.length; i += 1) {
       setter(value.slice(0, i));
@@ -3825,12 +3825,10 @@ export function RouterConfigView({
   }
 
   function explainPauseMs(item: FillBeat) {
-    const speak = `${item.label}. ${item.does}`;
-    const speakMs = speak.length * 32 + 500;
-    const readMs = `${item.does} ${item.why}`.length * 22 + 1200;
-    const base = Math.max(speakMs, readMs, 2600);
-    if (item.delayMs != null) return Math.max(item.delayMs, base);
-    return Math.min(7000, base);
+    const speak = item.happening || item.does;
+    const speakMs = speak.length * 16 + 160;
+    const base = Math.max(speakMs, item.delayMs ?? 380);
+    return Math.min(900, base);
   }
 
   function waitForCoachPace(minMs: number) {
@@ -3843,8 +3841,7 @@ export function RouterConfigView({
         if (settled || !minElapsed || !speakDone) return;
         settled = true;
         window.removeEventListener('lm-instructor-speak-done', onSpeakDone);
-        // Extra beat so Does / Why can be read after speech ends.
-        window.setTimeout(resolve, 1100);
+        window.setTimeout(resolve, 60);
       };
 
       const onSpeakDone = () => {
@@ -3857,12 +3854,11 @@ export function RouterConfigView({
         minElapsed = true;
         tryFinish();
       }, minMs);
-      // Safety: never block forever if speak-done is missed.
       window.setTimeout(() => {
         speakDone = true;
         minElapsed = true;
         tryFinish();
-      }, minMs + 6000);
+      }, minMs + 1200);
     });
   }
 
@@ -3870,92 +3866,26 @@ export function RouterConfigView({
     setProtocols((current) => (current.includes(id) ? current : [...current, id]));
   }
 
-  function fillScriptForStackPanel(panel: TechProfileId): FillBeat[] {
-    if (panel === 'engine') {
-      return [
-        {
-          label: 'Exchange name',
-          value: 'Horizon Markets',
-          happening: 'Naming the venue.',
-          does: 'Identifies your exchange on Opfico.',
-          why: 'Needed so liquidity can be routed to the right venue.',
-          target: '[data-lm-tour="router-profile"]',
-          apply: () => setExchangeName('Horizon Markets'),
-        },
-        {
-          label: 'Match engine',
-          value: 'CLOB',
-          happening: 'Selecting CLOB.',
-          does: 'Tells Opfico you run a central limit order book.',
-          why: 'Changes how books and fills are mapped later.',
-          target: '[data-lm-tour="router-stack"]',
-          apply: () => setExchangeType('clob'),
-        },
-      ];
-    }
-    if (panel === 'database') {
-      return [
-        {
-          label: 'Database scope',
-          value: 'API-first',
-          happening: 'Noting API-first.',
-          does: 'Opfico never takes DB credentials.',
-          why: 'Your database stays inside your stack.',
-          target: '[data-lm-tour="router-stack"]',
-          apply: () => {
-            /* narrative-only */
-          },
-        },
-      ];
-    }
-    if (panel === 'streaming') {
-      return [
-        {
-          label: 'Streaming transport',
-          value: 'WebSocket',
-          happening: 'Selecting WebSocket.',
-          does: 'Live channel for quotes and fills.',
-          why: 'Without it, Markets can’t update in real time.',
-          target: '[data-lm-tour="router-stack"]',
-          apply: () => ensureProtocol('websocket'),
-        },
-      ];
-    }
-    if (panel === 'endpoints') {
-      return [
-        {
-          label: 'Request transport',
-          value: 'REST API',
-          happening: 'Selecting REST.',
-          does: 'Path for orders, balances, and account calls.',
-          why: 'Desk actions need request/response, not only streams.',
-          target: '[data-lm-tour="router-stack"]',
-          apply: () => ensureProtocol('rest'),
-        },
-      ];
-    }
-    if (panel === 'language') {
-      return [
-        {
-          label: 'SDK language',
-          value: 'TypeScript',
-          happening: 'Setting TypeScript.',
-          does: 'Labels generated client helpers.',
-          why: 'So mapped snippets match your stack.',
-          target: '[data-lm-tour="router-stack"]',
-          apply: () => setLanguage('typescript'),
-        },
-      ];
-    }
+  function fillScriptForStackPanel(_panel: TechProfileId): FillBeat[] {
+    // Express: one beat fills the entire Tech Profile stack.
     return [
       {
-        label: 'Environment',
-        value: 'Sandbox',
-        happening: 'Setting Sandbox.',
-        does: 'Uses demo traffic, not production.',
-        why: 'Learn the desk without live capital.',
+        label: 'Tech Profile',
+        value: 'Horizon · CLOB · Sandbox',
+        happening: 'Filling venue stack.',
+        does: 'Demo Tech Profile in one pass.',
+        why: 'Then Authorize.',
         target: '[data-lm-tour="router-stack"]',
-        apply: () => setEnvironment('sandbox'),
+        apply: () => {
+          setExchangeName('Horizon Markets');
+          setExchangeType('clob');
+          ensureProtocol('websocket');
+          ensureProtocol('rest');
+          setLanguage('typescript');
+          setEnvironment('sandbox');
+          setStackVisited(new Set(TECH_PROFILE.map((item) => item.id)));
+          setTechPanel('environment');
+        },
       },
     ];
   }
@@ -3967,88 +3897,36 @@ export function RouterConfigView({
     if (current === 1) {
       return [
         {
-          label: 'Auth method',
-          value: 'API key + secret',
-          happening: 'Selecting API key + secret.',
-          does: 'How Opfico proves identity to the venue.',
-          why: 'Wrong method fails the handshake.',
-          target: '[data-lm-tour="router-auth-method"]',
-          delayMs: 2400,
-          apply: () => setAuthMethod('api-key'),
-        },
-        {
-          label: 'API key',
-          value: 'demo_key_horizon',
-          happening: 'Typing API key.',
-          does: 'Operator identity for venue calls.',
-          why: 'Required before orders or balances.',
-          target: '[data-lm-tour="router-auth-key"]',
-          delayMs: 2000,
+          label: 'Auth',
+          value: 'demo_key · authenticated',
+          happening: 'Authorizing demo keys.',
+          does: 'API key handshake.',
+          why: 'Required for venue calls.',
+          target: '[data-lm-tour="router-auth"]',
           apply: async () => {
+            setAuthMethod('api-key');
             setShowKey(true);
-            await typeInto(setApiKey, 'demo_key_horizon', 55);
-          },
-        },
-        {
-          label: 'API secret',
-          value: 'demo_secret_horizon',
-          happening: 'Typing API secret.',
-          does: 'Signs requests with the key.',
-          why: 'Key alone can’t authenticate.',
-          target: '[data-lm-tour="router-auth-secret"]',
-          delayMs: 2000,
-          apply: async () => {
             setShowSecret(true);
-            await typeInto(setApiSecret, 'demo_secret_horizon', 55);
+            setApiKey('demo_key_horizon');
+            setApiSecret('demo_secret_horizon');
+            setAuthState('verifying');
+            await new Promise<void>((resolve) => window.setTimeout(resolve, 280));
+            setAuthState('authenticated');
           },
-        },
-        {
-          label: 'Verify credentials',
-          value: 'Probing venue…',
-          happening: 'Running verify.',
-          does: 'Probes the venue auth handshake.',
-          why: 'Catch bad credentials before mapping endpoints.',
-          target: '[data-lm-tour="router-auth-verify"]',
-          delayMs: 2800,
-          apply: () => setAuthState('verifying'),
-        },
-        {
-          label: 'Handshake result',
-          value: 'Authenticated',
-          happening: 'Auth passed.',
-          does: 'Locks this operator onto the router.',
-          why: 'Next steps need a verified session.',
-          target: '[data-lm-tour="router-auth-verify"]',
-          delayMs: 2200,
-          apply: () => setAuthState('authenticated'),
         },
       ];
     }
     if (current === 2) {
       return [
         {
-          label: 'Demo-map capabilities',
-          value: `${CAPABILITY_GROUPS.length} groups`,
-          happening: 'Mapping capability groups.',
-          does: 'Declares what Opfico can call on your venue.',
-          why: 'Requestbook needs these to route safely.',
+          label: 'Endpoints',
+          value: 'Mapped · connected',
+          happening: 'Mapping endpoints.',
+          does: 'Capabilities + standards + validate.',
+          why: 'Desk can call the venue.',
           target: '[data-lm-tour="router-interface"]',
-          delayMs: 2800,
-          apply: () => {
-            CAPABILITY_GROUPS.forEach((group, index) => {
-              window.setTimeout(() => fillDemoAndTestGroup(group.id as GroupId), index * 120);
-            });
-          },
-        },
-        {
-          label: 'Pass standards checks',
-          value: 'All endpoints',
-          happening: 'Passing standards checks.',
-          does: 'Confirms responses match Opfico schemas.',
-          why: 'Mismatches break routing across venues.',
-          target: '[data-lm-tour="router-interface"]',
-          delayMs: 2800,
-          apply: () => {
+          apply: async () => {
+            CAPABILITY_GROUPS.forEach((group) => fillDemoAndTestGroup(group.id as GroupId));
             setEndpointTests((currentTests) => {
               const next = { ...currentTests };
               for (const id of Object.keys(next) as EndpointId[]) {
@@ -4067,19 +3945,9 @@ export function RouterConfigView({
                 boolean
               >,
             );
-          },
-        },
-        {
-          label: 'Validate connection',
-          value: 'Connected',
-          happening: 'Validating connection.',
-          does: 'End-to-end reachability check.',
-          why: 'Policies and deploy need a live interface.',
-          target: '[data-lm-tour="router-interface"]',
-          delayMs: 2600,
-          apply: () => {
             setConnectionState('validating');
-            window.setTimeout(() => setConnectionState('connected'), 900);
+            await new Promise<void>((resolve) => window.setTimeout(resolve, 220));
+            setConnectionState('connected');
           },
         },
       ];
@@ -4087,44 +3955,18 @@ export function RouterConfigView({
     if (current === 3) {
       return [
         {
-          label: 'Routing mode',
-          value: 'Balanced',
-          happening: 'Setting Balanced.',
-          does: 'Default fill-quality vs cost tradeoff.',
-          why: 'Used when Requestbook demand has no override.',
-          target: '[data-lm-tour="router-policies-routing"]',
-          apply: () => setRoutingMode('balanced'),
-        },
-        {
-          label: 'Policy domains',
-          value: 'Routing · risk · kill-switch',
-          happening: 'Enabling required domains.',
-          does: 'Turns on routing, risk caps, and kill-switch.',
-          why: 'Baseline controls for live demand.',
-          target: '[data-lm-tour="router-policies-domains"]',
-          apply: () => setPolicyDomains([...DEFAULT_POLICY_DOMAINS]),
-        },
-        {
-          label: 'Risk limits',
-          value: '25 bps · $250k · $15k/day',
-          happening: 'Setting risk caps.',
-          does: 'Limits slippage, size, and daily loss.',
-          why: 'Protects the desk on every request.',
-          target: '[data-lm-tour="router-policies-limits"]',
+          label: 'Policies',
+          value: 'Balanced · defaults',
+          happening: 'Setting risk defaults.',
+          does: 'Routing + caps + default policy.',
+          why: 'Guardrails for demand.',
+          target: '[data-lm-tour="router-policies"]',
           apply: () => {
+            setRoutingMode('balanced');
+            setPolicyDomains([...DEFAULT_POLICY_DOMAINS]);
             setMaxSlippageBps('25');
             setMaxNotional('250000');
             setMaxDailyLoss('15000');
-          },
-        },
-        {
-          label: 'Default policy',
-          value: 'Router default',
-          happening: 'Saving default policy.',
-          does: 'Auto-applies on new demand.',
-          why: 'Every request starts with a known risk posture.',
-          target: '[data-lm-tour="router-policies-default"]',
-          apply: () => {
             setPolicyProfileName(INITIAL_DEFAULT_POLICY.name);
             setSavedPolicies([{ ...INITIAL_DEFAULT_POLICY }]);
             setActivePolicyId(INITIAL_DEFAULT_POLICY.id);
@@ -4135,31 +3977,17 @@ export function RouterConfigView({
     if (current === 4) {
       return [
         {
-          label: 'Cloud provider',
-          value: 'AWS',
-          happening: 'Selecting AWS.',
-          does: 'Where the router runtime is provisioned.',
-          why: 'Still in your account; Opfico coordinates.',
+          label: 'Deploy',
+          value: 'AWS · us-east-1',
+          happening: 'Preparing deploy.',
+          does: 'Cloud + region + billing.',
+          why: 'Unlocks the desk.',
           target: '[data-lm-tour="router-deploy"]',
-          apply: () => setCloudProvider('aws'),
-        },
-        {
-          label: 'Region',
-          value: 'us-east-1',
-          happening: 'Setting region.',
-          does: 'Pins runtime geography.',
-          why: 'Keeps latency predictable.',
-          target: '[data-lm-tour="router-deploy"]',
-          apply: () => setCloudRegion('us-east-1'),
-        },
-        {
-          label: 'Billing acknowledge',
-          value: 'Postpaid accepted',
-          happening: 'Acknowledging billing.',
-          does: 'Accepts usage charges once live.',
-          why: 'Required to finish deploy.',
-          target: '[data-lm-tour="router-deploy"]',
-          apply: () => setBillingAcknowledged(true),
+          apply: () => {
+            setCloudProvider('aws');
+            setCloudRegion('us-east-1');
+            setBillingAcknowledged(true);
+          },
         },
       ];
     }
@@ -4215,6 +4043,10 @@ export function RouterConfigView({
       }
     }
     window.dispatchEvent(new CustomEvent('lm-instructor-fill-done'));
+    // Express: auto-advance so the user doesn't tap Continue after every fill.
+    window.setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('lm-instructor-continue'));
+    }, 320);
   }
 
   function quickFillCurrentStep() {
@@ -4247,14 +4079,14 @@ export function RouterConfigView({
       void runNarratedFill();
     };
     const onContinue = () => {
-      // Integration stack: walk each Tech Profile submenu before Authorize.
+      // Express coach: never walk Tech Profile panel-by-panel — jump to Authorize.
       if (step === 0) {
-        const panel = techPanelRef.current;
-        const idx = TECH_PROFILE.findIndex((item) => item.id === panel);
-        if (idx >= 0 && idx < TECH_PROFILE.length - 1) {
-          setTechPanel(TECH_PROFILE[idx + 1].id);
-          return;
-        }
+        setStackVisited(new Set(TECH_PROFILE.map((item) => item.id)));
+        setTechPanel('environment');
+        setExchangeName((name) => name.trim() || 'Horizon Markets');
+        setProtocols((current) =>
+          current.length ? current : [...DEFAULT_STACK_PROTOCOLS],
+        );
       }
       const advance = () => {
         setStep((currentStep) => {
@@ -4268,19 +4100,12 @@ export function RouterConfigView({
           return;
         }
         if (attempts <= 0) {
-          if (step === 0) {
-            setExchangeName((name) => name.trim() || 'Horizon Markets');
-            setProtocols((current) =>
-              current.length ? current : [...DEFAULT_STACK_PROTOCOLS],
-            );
-            setStackVisited(new Set(TECH_PROFILE.map((item) => item.id)));
-          }
-          window.setTimeout(advance, 60);
+          window.setTimeout(advance, 40);
           return;
         }
-        window.setTimeout(() => tryGo(attempts - 1), 80);
+        window.setTimeout(() => tryGo(attempts - 1), 50);
       };
-      window.requestAnimationFrame(() => tryGo(40));
+      window.requestAnimationFrame(() => tryGo(24));
     };
     window.addEventListener('lm-instructor-quickfill', onQuick);
     window.addEventListener('lm-instructor-continue', onContinue);
@@ -4888,7 +4713,7 @@ export function RouterConfigView({
           <p className="lm-router__footer-status">
             <Check size={14} strokeWidth={2.25} />
             {step === 0 && !stackTourComplete
-              ? 'Walk each Tech Profile item, then continue'
+              ? 'Fill Tech Profile, then continue'
               : canContinue
                 ? 'Step ready — continue'
                 : 'Complete this step to continue'}

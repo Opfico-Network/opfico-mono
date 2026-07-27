@@ -203,9 +203,6 @@ export function HomeNav() {
         </nav>
 
         <div className="home-nav__actions">
-          <Link href="/liquidity-manager" className="home-nav__login">
-            For operators
-          </Link>
           <Link href="/sandbox" className="btn-primary btn-primary--sm home-nav__cta">
             Sandbox
           </Link>
@@ -379,9 +376,6 @@ export function HomeNav() {
               );
             })}
 
-            <Link href="/liquidity-manager" onClick={() => setOpen(false)}>
-              For operators
-            </Link>
             <Link
               href="/sandbox"
               className="btn-primary home-nav__drawer-cta"

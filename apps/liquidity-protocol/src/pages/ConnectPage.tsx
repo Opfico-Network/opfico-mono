@@ -24,8 +24,15 @@ import {
   isSandboxSearch,
   isSandboxSession,
   markSandboxSession,
+  SANDBOX_DEMO_WALLET,
 } from '../sandbox/demo';
-import { DOCS_APP_URL, WEBSITE_SANDBOX_URL, WEBSITE_URL } from '../urls';
+import {
+  DOCS_APP_URL,
+  MANAGER_SANDBOX_URL,
+  MANAGER_DESK_URL,
+  WEBSITE_SANDBOX_URL,
+  WEBSITE_URL,
+} from '../urls';
 
 const PROTOCOL_PAGE_URL = `${WEBSITE_URL}/liquidity-protocol`;
 
@@ -33,6 +40,12 @@ const BRAND_COPY = {
   headline: 'Provide Liquidity. Earn Real Rewards.',
   subheadline:
     'Connect your wallet to discover Makerbook demand and earn across global prediction markets.',
+} as const;
+
+const SANDBOX_BRAND = {
+  headline: 'Supply liquidity. Farm prediction markets.',
+  subheadline:
+    'You’re the maker. Plug MetaMask, hit live Makerbook demand, earn when markets clear.',
 } as const;
 
 const FEATURES: BrandFeature[] = [
@@ -63,6 +76,7 @@ export function ConnectPage() {
   const location = useLocation();
   const [modalOpen, setModalOpen] = useState(false);
   const [instructorOpen, setInstructorOpen] = useState(false);
+  const [sandbox, setSandbox] = useState(() => isSandboxSession());
   const [wallet, setWallet] = useState<ConnectedWallet | null>(() => {
     try {
       const raw = sessionStorage.getItem('opfico.protocol.wallet');
@@ -75,6 +89,7 @@ export function ConnectPage() {
   useEffect(() => {
     if (isSandboxSearch(location.search)) {
       markSandboxSession();
+      setSandbox(true);
       // Drop sandbox query after capture so refresh stays clean.
       if (location.search) {
         navigate('/', { replace: true });
@@ -100,21 +115,35 @@ export function ConnectPage() {
     navigate(isSandboxSession() ? '/dashboard?sandbox=1' : '/dashboard');
   };
 
+  const brand = sandbox ? SANDBOX_BRAND : BRAND_COPY;
+
   return (
     <>
       <AuthSplitLayout
         brand="protocol"
         homeHref={WEBSITE_URL}
-        headline={BRAND_COPY.headline}
-        subheadline={BRAND_COPY.subheadline}
+        headline={brand.headline}
+        subheadline={brand.subheadline}
         features={FEATURES}
         toolbar={<AuthToolbar networkHref={WEBSITE_URL} networkLabel="Network home" />}
-        footer={<TrustBadge text="Non-custodial wallet connection · you stay in control" />}
+        footer={
+          <TrustBadge
+            text={
+              sandbox
+                ? 'Sandbox maker seat · MetaMask primed · no real chain'
+                : 'Non-custodial wallet connection · you stay in control'
+            }
+          />
+        }
       >
         <FormHeader
           icon={<Wallet size={22} />}
-          title={'Connect\nWallet.'}
-          subtitle="Link a supported wallet to browse Makerbook, allocate capital, and track rewards."
+          title={sandbox ? 'Plug in.\nEarn.' : 'Connect\nWallet.'}
+          subtitle={
+            sandbox
+              ? `MetaMask · ${SANDBOX_DEMO_WALLET.accountName} primed — one tap to Makerbook.`
+              : 'Link a supported wallet to browse Makerbook, allocate capital, and track rewards.'
+          }
         />
 
         <div className="opfico-auth-form">
@@ -144,13 +173,26 @@ export function ConnectPage() {
             </>
           ) : (
             <div data-protocol-tour="connect-wallet">
+              {sandbox ? (
+                <div className="protocol-sandbox-primed" aria-label="Primed sandbox wallet">
+                  <span className="protocol-sandbox-primed__badge">Primed</span>
+                  <div className="protocol-sandbox-primed__row">
+                    <strong>MetaMask</strong>
+                    <span>{SANDBOX_DEMO_WALLET.accountName}</span>
+                  </div>
+                  <div className="protocol-sandbox-primed__meta">
+                    <em>{SANDBOX_DEMO_WALLET.address}</em>
+                    <span>{SANDBOX_DEMO_WALLET.balanceEth}</span>
+                  </div>
+                </div>
+              ) : null}
               <Button
                 type="button"
                 fullWidth
                 icon={<Wallet size={18} strokeWidth={1.5} />}
                 onClick={openConnect}
               >
-                Connect Wallet
+                {sandbox ? 'Connect & enter Makerbook' : 'Connect Wallet'}
               </Button>
             </div>
           )}
@@ -162,11 +204,14 @@ export function ConnectPage() {
             <p>
               Need Help? <a href={`${DOCS_APP_URL}/protocol/getting-started`}>Visit Protocol Docs</a>
             </p>
-            {isSandboxSession() ? (
-              <p>
-                <a href={WEBSITE_SANDBOX_URL}>Back to guided sandbox</a>
-              </p>
-            ) : null}
+            <p>
+              Operator side?{' '}
+              <a href={sandbox ? MANAGER_SANDBOX_URL : MANAGER_DESK_URL}>Open Liquidity Manager</a>
+            </p>
+            <p>
+              <a href={WEBSITE_SANDBOX_URL}>Sandbox hub</a>
+              {sandbox ? ' · guided tour home' : null}
+            </p>
             {wallet ? (
               <p>
                 <Link to="/dashboard">Go to dashboard</Link>
@@ -178,6 +223,7 @@ export function ConnectPage() {
 
       <ConnectWalletModal
         open={modalOpen}
+        express={sandbox}
         onClose={() => setModalOpen(false)}
         onComplete={handleComplete}
       />

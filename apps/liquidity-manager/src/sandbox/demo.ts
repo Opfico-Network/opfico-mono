@@ -10,6 +10,7 @@ export const SANDBOX_DEMO = {
 
 export const SANDBOX_SESSION_KEY = 'opfico-lm-sandbox';
 export const SANDBOX_WELCOME_KEY = 'opfico-lm-sandbox-welcome';
+export const INTEGRATION_WALK_KEY = 'opfico-lm-integration-walked';
 
 export function isSandboxSearch(search: string) {
   const params = new URLSearchParams(search);
@@ -20,6 +21,8 @@ export function markSandboxSession() {
   try {
     window.sessionStorage.setItem(SANDBOX_SESSION_KEY, '1');
     window.sessionStorage.setItem(SANDBOX_WELCOME_KEY, '1');
+    // Fresh sandbox launch — walk Router integration again.
+    window.sessionStorage.removeItem(INTEGRATION_WALK_KEY);
   } catch {
     /* ignore */
   }
@@ -51,6 +54,30 @@ export function isSandboxSession() {
 
 export const INSTRUCTOR_DISMISS_KEY = 'opfico-lm-instructor-dismissed';
 export const EXPLORE_MODE_KEY = 'opfico-lm-explore-mode';
+
+export function markIntegrationWalked() {
+  try {
+    window.sessionStorage.setItem(INTEGRATION_WALK_KEY, '1');
+  } catch {
+    /* ignore */
+  }
+}
+
+export function hasIntegrationWalked() {
+  try {
+    return window.sessionStorage.getItem(INTEGRATION_WALK_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function clearIntegrationWalked() {
+  try {
+    window.sessionStorage.removeItem(INTEGRATION_WALK_KEY);
+  } catch {
+    /* ignore */
+  }
+}
 
 export function markInstructorDismissed() {
   try {

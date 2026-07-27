@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,6 +18,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import { SANDBOX_DEMO_WALLET } from '../sandbox/demo';
 
 export type ConnectedWallet = {
   walletId: string;
@@ -32,6 +33,8 @@ type ConnectWalletModalProps = {
   open: boolean;
   onClose: () => void;
   onComplete: (wallet: ConnectedWallet) => void;
+  /** Sandbox: skip the long wallet picker — MetaMask + LiquidityProvider.eth primed */
+  express?: boolean;
 };
 
 type WalletOption = {
@@ -74,21 +77,41 @@ const ACCOUNTS = [
 
 const TOTAL_STEPS = 8;
 
-export function ConnectWalletModal({ open, onClose, onComplete }: ConnectWalletModalProps) {
+export function ConnectWalletModal({
+  open,
+  onClose,
+  onComplete,
+  express = false,
+}: ConnectWalletModalProps) {
   const [step, setStep] = useState(1);
   const [selectedWallet, setSelectedWallet] = useState<WalletOption>(WALLETS[0]);
   const [selectedAccount, setSelectedAccount] = useState(0);
   const [walletLabel, setWalletLabel] = useState('My Liquidity Wallet');
   const [showMore, setShowMore] = useState(false);
+  const [expressPhase, setExpressPhase] = useState<'ready' | 'signing' | 'done'>('ready');
 
   const account = ACCOUNTS[selectedAccount];
   const progressWidth = useMemo(() => `${((step - 1) / (TOTAL_STEPS - 1)) * 100}%`, [step]);
+
+  useEffect(() => {
+    if (!open) {
+      setExpressPhase('ready');
+      return;
+    }
+    if (express) {
+      setSelectedWallet(WALLETS[0]);
+      setSelectedAccount(0);
+      setWalletLabel(SANDBOX_DEMO_WALLET.accountName);
+      setExpressPhase('ready');
+    }
+  }, [open, express]);
 
   if (!open) return null;
 
   const resetAndClose = () => {
     setStep(1);
     setShowMore(false);
+    setExpressPhase('ready');
     onClose();
   };
 
@@ -101,7 +124,7 @@ export function ConnectWalletModal({ open, onClose, onComplete }: ConnectWalletM
     setStep((s) => s - 1);
   };
 
-  const finish = () => {
+  const finish = (override?: Partial<ConnectedWallet>) => {
     onComplete({
       walletId: selectedWallet.id,
       walletName: selectedWallet.name,
@@ -109,11 +132,96 @@ export function ConnectWalletModal({ open, onClose, onComplete }: ConnectWalletM
       address: account.address,
       balanceEth: account.balanceEth,
       balanceUsd: account.balanceUsd,
+      ...override,
     });
     setStep(1);
+    setExpressPhase('ready');
+  };
+
+  const runExpressConnect = () => {
+    if (expressPhase !== 'ready') return;
+    setExpressPhase('signing');
+    window.setTimeout(() => {
+      setExpressPhase('done');
+      window.setTimeout(() => {
+        finish({
+          walletId: SANDBOX_DEMO_WALLET.walletId,
+          walletName: SANDBOX_DEMO_WALLET.walletName,
+          accountName: SANDBOX_DEMO_WALLET.accountName,
+          address: SANDBOX_DEMO_WALLET.address,
+          balanceEth: SANDBOX_DEMO_WALLET.balanceEth,
+          balanceUsd: SANDBOX_DEMO_WALLET.balanceUsd,
+        });
+      }, 420);
+    }, 720);
   };
 
   const visibleWallets = showMore ? WALLETS : WALLETS.slice(0, 6);
+
+  if (express) {
+    return (
+      <div className="cw-overlay" role="dialog" aria-modal="true" aria-labelledby="cw-title">
+        <div className="cw-modal cw-modal--express">
+          <div className="cw-modal__top">
+            <span />
+            <h2 id="cw-title">Plug in &amp; earn</h2>
+            <button type="button" className="cw-close" onClick={resetAndClose} aria-label="Close">
+              <X size={18} />
+            </button>
+          </div>
+
+          <p className="cw-express__lede">
+            Sandbox maker seat — MetaMask · <strong>{SANDBOX_DEMO_WALLET.accountName}</strong> is
+            primed. One tap and you&apos;re on Makerbook.
+          </p>
+
+          <div className="cw-express__card">
+            <span
+              className="cw-wallet__icon"
+              style={{ background: WALLETS[0].color, width: '2.5rem', height: '2.5rem' }}
+            >
+              MM
+            </span>
+            <div className="cw-express__copy">
+              <strong>MetaMask</strong>
+              <span>{SANDBOX_DEMO_WALLET.accountName}</span>
+              <em>{SANDBOX_DEMO_WALLET.address}</em>
+            </div>
+            <div className="cw-account__bal">
+              {SANDBOX_DEMO_WALLET.balanceEth}
+              <small>{SANDBOX_DEMO_WALLET.balanceUsd}</small>
+            </div>
+          </div>
+
+          <ul className="cw-express__bullets">
+            <li>Live Makerbook demand from Manager Requestbook</li>
+            <li>Commit capital · quote · fill prediction markets</li>
+            <li>Claim clearance when Manager settles</li>
+          </ul>
+
+          <div className="cw-actions">
+            <button
+              type="button"
+              className="protocol-btn protocol-btn--full"
+              data-protocol-tour="sandbox-express-connect"
+              onClick={runExpressConnect}
+              disabled={expressPhase !== 'ready'}
+            >
+              {expressPhase === 'ready'
+                ? 'Connect & enter Makerbook'
+                : expressPhase === 'signing'
+                  ? 'Signing in MetaMask…'
+                  : "You're in — loading desk…"}
+              {expressPhase === 'ready' ? <ArrowRight size={16} /> : null}
+            </button>
+          </div>
+          <p className="cw-footnote">
+            <Zap size={13} /> Simulated connect — no real chain. Feels like the real plug-in.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="cw-overlay" role="dialog" aria-modal="true" aria-labelledby="cw-title">
@@ -496,7 +604,7 @@ export function ConnectWalletModal({ open, onClose, onComplete }: ConnectWalletM
               <button type="button" className="protocol-btn protocol-btn--full" onClick={goNext}>
                 Continue to Protocol <ArrowRight size={16} />
               </button>
-              <button type="button" className="cw-link" style={{ justifyContent: 'center', width: '100%' }} onClick={finish}>
+              <button type="button" className="cw-link" style={{ justifyContent: 'center', width: '100%' }} onClick={() => finish()}>
                 Go to Dashboard
               </button>
             </div>
@@ -649,10 +757,10 @@ export function ConnectWalletModal({ open, onClose, onComplete }: ConnectWalletM
               </div>
             </div>
             <div className="cw-actions">
-              <button type="button" className="protocol-btn protocol-btn--full" onClick={finish}>
+              <button type="button" className="protocol-btn protocol-btn--full" onClick={() => finish()}>
                 Go to Dashboard <ArrowRight size={16} />
               </button>
-              <button type="button" className="cw-link" style={{ justifyContent: 'center', width: '100%' }} onClick={finish}>
+              <button type="button" className="cw-link" style={{ justifyContent: 'center', width: '100%' }} onClick={() => finish()}>
                 Explore Markets <ArrowRight size={14} />
               </button>
             </div>

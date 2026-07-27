@@ -38,7 +38,6 @@ export function ProtocolSidebar({ activeNav, onNavigate }: Props) {
               .join(' ')}
             onClick={() => onNavigate('overview')}
             aria-current={workspaceActive ? 'page' : undefined}
-            data-protocol-tour="dash-hero"
           >
             <span className="lm-sidebar__link-icon" aria-hidden="true">
               <Layers size={16} strokeWidth={1.75} />
@@ -52,7 +51,6 @@ export function ProtocolSidebar({ activeNav, onNavigate }: Props) {
           className={['lm-sidebar__feature', clearingActive ? 'is-active' : '']
             .filter(Boolean)
             .join(' ')}
-          data-protocol-tour="dash-rewards"
           onClick={() => onNavigate('clearance')}
           aria-current={clearingActive ? 'page' : undefined}
         >

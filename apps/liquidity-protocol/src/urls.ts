@@ -10,5 +10,11 @@ export const DOCS_APP_URL =
 export const INSIGHTS_APP_URL =
   import.meta.env.VITE_INSIGHTS_APP_URL ?? 'http://localhost:5176';
 
-/** Website sandbox lander (Manager complete → Protocol step). */
+/** Website sandbox lander. */
 export const WEBSITE_SANDBOX_URL = `${WEBSITE_URL}/sandbox`;
+
+/** Manager login with guided sandbox handoff. */
+export const MANAGER_SANDBOX_URL = `${MANAGER_APP_URL}/login?sandbox=1`;
+
+/** Manager desk (direct). */
+export const MANAGER_DESK_URL = `${MANAGER_APP_URL}/dashboard`;

@@ -232,7 +232,7 @@ export function ProtocolPageHeader({
 
   return (
     <>
-      <header className="lm-page-header pp-page-header">
+      <header className="lm-page-header pp-page-header" data-protocol-tour="page-head">
         <div className="lm-page-header__main pp-page-header__brand">
           {Icon ? (
             <span className="lm-page-header__icon" aria-hidden="true">
@@ -294,7 +294,6 @@ export function ProtocolPageHeader({
               aria-label={`Account menu for ${accountName}`}
               aria-expanded={menuOpen}
               aria-haspopup="menu"
-              data-protocol-tour="dash-wallet"
               onClick={() => {
                 setNotifyOpen(false);
                 setMenuOpen((v) => !v);

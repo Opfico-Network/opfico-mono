@@ -330,21 +330,12 @@ function HomeNav() {
                         className: "home-nav__actions",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                href: "/liquidity-manager",
-                                className: "home-nav__login",
-                                children: "For operators"
-                            }, void 0, false, {
-                                fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 206,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 href: "/sandbox",
                                 className: "btn-primary btn-primary--sm home-nav__cta",
                                 children: "Sandbox"
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 209,
+                                lineNumber: 206,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -357,18 +348,18 @@ function HomeNav() {
                                     size: 22
                                 }, void 0, false, {
                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                    lineNumber: 219,
+                                    lineNumber: 216,
                                     columnNumber: 21
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Menu$3e$__["Menu"], {
                                     size: 22
                                 }, void 0, false, {
                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                    lineNumber: 219,
+                                    lineNumber: 216,
                                     columnNumber: 39
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 212,
+                                lineNumber: 209,
                                 columnNumber: 11
                             }, this)
                         ]
@@ -404,7 +395,7 @@ function HomeNav() {
                                                 children: "Products"
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 230,
+                                                lineNumber: 227,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -412,13 +403,13 @@ function HomeNav() {
                                                 children: "Three surfaces. One liquidity network for operators, providers, and builders."
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 231,
+                                                lineNumber: 228,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 229,
+                                        lineNumber: 226,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -443,12 +434,12 @@ function HomeNav() {
                                                             strokeWidth: 1.75
                                                         }, void 0, false, {
                                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                            lineNumber: 254,
+                                                            lineNumber: 251,
                                                             columnNumber: 27
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                        lineNumber: 253,
+                                                        lineNumber: 250,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -462,7 +453,7 @@ function HomeNav() {
                                                                         children: product.title
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                        lineNumber: 258,
+                                                                        lineNumber: 255,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     product.soon ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -470,20 +461,20 @@ function HomeNav() {
                                                                         children: "Soon"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                        lineNumber: 260,
+                                                                        lineNumber: 257,
                                                                         columnNumber: 31
                                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "home-nav__product-audience",
                                                                         children: product.audience
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                        lineNumber: 262,
+                                                                        lineNumber: 259,
                                                                         columnNumber: 31
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                lineNumber: 257,
+                                                                lineNumber: 254,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -491,7 +482,7 @@ function HomeNav() {
                                                                 children: product.text
                                                             }, void 0, false, {
                                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                lineNumber: 265,
+                                                                lineNumber: 262,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -502,37 +493,37 @@ function HomeNav() {
                                                                         size: 14
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                        lineNumber: 268,
+                                                                        lineNumber: 265,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                lineNumber: 266,
+                                                                lineNumber: 263,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                        lineNumber: 256,
+                                                        lineNumber: 253,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, product.key, true, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 240,
+                                                lineNumber: 237,
                                                 columnNumber: 23
                                             }, this);
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 236,
+                                        lineNumber: 233,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 228,
+                                lineNumber: 225,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
@@ -543,7 +534,7 @@ function HomeNav() {
                                         children: "Sandbox"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 278,
+                                        lineNumber: 275,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -551,7 +542,7 @@ function HomeNav() {
                                         children: "A live instructor walks you through both products."
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 279,
+                                        lineNumber: 276,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -559,7 +550,7 @@ function HomeNav() {
                                         children: "Start with Liquidity Manager demo login, then open the operator workspace — Protocol comes next."
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 282,
+                                        lineNumber: 279,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -575,13 +566,13 @@ function HomeNav() {
                                                         size: 14
                                                     }, void 0, false, {
                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                        lineNumber: 293,
+                                                        lineNumber: 290,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 287,
+                                                lineNumber: 284,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -591,35 +582,35 @@ function HomeNav() {
                                                 children: "Start guided sandbox"
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 295,
+                                                lineNumber: 292,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 286,
+                                        lineNumber: 283,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 277,
+                                lineNumber: 274,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                        lineNumber: 227,
+                        lineNumber: 224,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                    lineNumber: 226,
+                    lineNumber: 223,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                lineNumber: 225,
+                lineNumber: 222,
                 columnNumber: 9
             }, this) : null,
             open ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -643,13 +634,13 @@ function HomeNav() {
                                             className: mobileGroup === 'products' ? 'is-open' : ''
                                         }, void 0, false, {
                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                            lineNumber: 320,
+                                            lineNumber: 317,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                    lineNumber: 313,
+                                    lineNumber: 310,
                                     columnNumber: 15
                                 }, this),
                                 mobileGroup === 'products' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -672,12 +663,12 @@ function HomeNav() {
                                                         strokeWidth: 1.75
                                                     }, void 0, false, {
                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                        lineNumber: 337,
+                                                        lineNumber: 334,
                                                         columnNumber: 27
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                    lineNumber: 336,
+                                                    lineNumber: 333,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -686,38 +677,38 @@ function HomeNav() {
                                                             children: product.title
                                                         }, void 0, false, {
                                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                            lineNumber: 340,
+                                                            lineNumber: 337,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: product.text
                                                         }, void 0, false, {
                                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                            lineNumber: 341,
+                                                            lineNumber: 338,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                    lineNumber: 339,
+                                                    lineNumber: 336,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, product.key, true, {
                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                            lineNumber: 327,
+                                            lineNumber: 324,
                                             columnNumber: 23
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                    lineNumber: 323,
+                                    lineNumber: 320,
                                     columnNumber: 17
                                 }, this) : null
                             ]
                         }, void 0, true, {
                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                            lineNumber: 312,
+                            lineNumber: 309,
                             columnNumber: 13
                         }, this),
                         MENUS.map((menu)=>{
@@ -737,13 +728,13 @@ function HomeNav() {
                                                 className: expanded ? 'is-open' : ''
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 361,
+                                                lineNumber: 358,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 354,
+                                        lineNumber: 351,
                                         columnNumber: 19
                                     }, this),
                                     expanded ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -754,7 +745,7 @@ function HomeNav() {
                                                 children: item.label
                                             }, item.href, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 367,
+                                                lineNumber: 364,
                                                 columnNumber: 27
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                                 href: item.href,
@@ -762,30 +753,21 @@ function HomeNav() {
                                                 children: item.label
                                             }, item.href, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 371,
+                                                lineNumber: 368,
                                                 columnNumber: 27
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 364,
+                                        lineNumber: 361,
                                         columnNumber: 21
                                     }, this) : null
                                 ]
                             }, menu.key, true, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 353,
+                                lineNumber: 350,
                                 columnNumber: 17
                             }, this);
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                            href: "/liquidity-manager",
-                            onClick: ()=>setOpen(false),
-                            children: "For operators"
-                        }, void 0, false, {
-                            fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                            lineNumber: 382,
-                            columnNumber: 13
-                        }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                             href: "/sandbox",
                             className: "btn-primary home-nav__drawer-cta",
@@ -793,18 +775,18 @@ function HomeNav() {
                             children: "Sandbox"
                         }, void 0, false, {
                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                            lineNumber: 385,
+                            lineNumber: 379,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                    lineNumber: 311,
+                    lineNumber: 308,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                lineNumber: 310,
+                lineNumber: 307,
                 columnNumber: 9
             }, this) : null
         ]
@@ -855,14 +837,14 @@ const MANAGER_BEATS = [
         id: 'hello',
         kicker: 'Live instructor',
         say: "I'll walk you through Opfico live — Manager first (demand), then Protocol (supply). Short and hands-on.",
-        tip: 'About a minute to your first desk.',
+        tip: 'Start with Manager — or skip to Protocol anytime.',
         nextLabel: 'Show me the path'
     },
     {
         id: 'map',
         kicker: 'Two products',
         say: 'Liquidity Manager is for operators who need liquidity. Liquidity Protocol is for makers who supply it.',
-        tip: 'Demand before supply — Manager unlocks Protocol.',
+        tip: 'Recommended: Manager first. You can jump to Protocol whenever you want.',
         nextLabel: 'How do I sign in?'
     },
     {
@@ -875,7 +857,7 @@ const MANAGER_BEATS = [
     {
         id: 'go',
         kicker: 'Your move',
-        say: 'Open Liquidity Manager, sign in, configure the Router if asked — then I’ll hop you through each module.',
+        say: 'Open Liquidity Manager, sign in, configure the Router if asked — then I’ll hop modules.',
         tip: 'Click the red button when ready.'
     }
 ];
@@ -890,14 +872,14 @@ const PROTOCOL_BEATS = [
     {
         id: 'protocol-why',
         kicker: 'Step 2 of 2',
-        say: 'Connect a wallet, hop Makerbook → Positions → Trading → Risk → Clearance — then explore free.',
-        tip: 'Simulated MetaMask · LiquidityProvider.eth',
+        say: 'You’re the LP degen now — one-tap MetaMask, then Makerbook → Positions → Trading → Risk → Clearance.',
+        tip: 'LiquidityProvider.eth primed · no 8-step wizard',
         nextLabel: 'Open Protocol'
     },
     {
         id: 'protocol-go',
         kicker: 'Your move',
-        say: 'Open Liquidity Protocol now. Connect the demo wallet — I’ll guide the short feature hop, then you’re on self-drive.',
+        say: 'Open Protocol. Plug in once — I’ll hop the desk, then you’re on self-drive earning vs prediction-market demand.',
         tip: 'Click the red button when ready.'
     }
 ];
@@ -991,7 +973,8 @@ function SandboxInstructor() {
                     locked: false,
                     done: protocolPhase,
                     text: protocolPhase ? 'Demand desk complete — quick module hop done.' : 'Procure, route, and monitor liquidity.',
-                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layers$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Layers3$3e$__["Layers3"]
+                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layers$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Layers3$3e$__["Layers3"],
+                    selectable: !protocolPhase
                 },
                 {
                     key: 'protocol',
@@ -999,10 +982,11 @@ function SandboxInstructor() {
                     audience: 'Providers',
                     active: protocolPhase || beat.id === 'map',
                     highlighted: protocolPhase && (beat.id === 'protocol-why' || beat.id === 'protocol-go'),
-                    locked: !protocolPhase,
+                    locked: false,
                     done: false,
-                    text: 'Discover demand and earn as a maker.',
-                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$earth$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Globe2$3e$__["Globe2"]
+                    text: protocolPhase ? 'Discover demand and earn as a maker.' : 'Skip ahead anytime — maker desk.',
+                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$earth$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Globe2$3e$__["Globe2"],
+                    selectable: !protocolPhase
                 }
             ]
     }["SandboxInstructor.useMemo[products]"], [
@@ -1014,6 +998,26 @@ function SandboxInstructor() {
     }
     function back() {
         setIndex((current)=>Math.max(current - 1, 0));
+    }
+    function goToProtocolPhase() {
+        setProtocolPhase(true);
+        setIndex(0);
+        if ("TURBOPACK compile-time truthy", 1) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('next', 'protocol');
+            url.searchParams.set('from', 'manager');
+            window.history.replaceState({}, '', url.toString());
+        }
+    }
+    function goToManagerPhase() {
+        setProtocolPhase(false);
+        setIndex(0);
+        if ("TURBOPACK compile-time truthy", 1) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('next');
+            url.searchParams.delete('from');
+            window.history.replaceState({}, '', url.pathname + (url.search || ''));
+        }
     }
     var _beat_nextLabel;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1034,7 +1038,7 @@ function SandboxInstructor() {
                                         "aria-hidden": "true"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 197,
+                                        lineNumber: 223,
                                         columnNumber: 13
                                     }, this),
                                     "Guided sandbox · live instructor",
@@ -1042,7 +1046,7 @@ function SandboxInstructor() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 196,
+                                lineNumber: 222,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -1054,7 +1058,7 @@ function SandboxInstructor() {
                                             children: "Protocol is next."
                                         }, void 0, false, {
                                             fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                            lineNumber: 204,
+                                            lineNumber: 230,
                                             columnNumber: 31
                                         }, this)
                                     ]
@@ -1066,20 +1070,20 @@ function SandboxInstructor() {
                                             children: "One step at a time."
                                         }, void 0, false, {
                                             fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                            lineNumber: 208,
+                                            lineNumber: 234,
                                             columnNumber: 45
                                         }, this)
                                     ]
                                 }, void 0, true)
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 201,
+                                lineNumber: 227,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 195,
+                        lineNumber: 221,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1095,7 +1099,7 @@ function SandboxInstructor() {
                                         strokeWidth: 1.75
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 216,
+                                        lineNumber: 242,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1103,20 +1107,20 @@ function SandboxInstructor() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {}, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                                lineNumber: 218,
+                                                lineNumber: 244,
                                                 columnNumber: 15
                                             }, this),
                                             "Live"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 217,
+                                        lineNumber: 243,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 215,
+                                lineNumber: 241,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1127,7 +1131,7 @@ function SandboxInstructor() {
                                         children: beat.kicker
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 224,
+                                        lineNumber: 250,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1139,13 +1143,13 @@ function SandboxInstructor() {
                                                 "aria-hidden": "true"
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                                lineNumber: 228,
+                                                lineNumber: 254,
                                                 columnNumber: 17
                                             }, this) : null
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 225,
+                                        lineNumber: 251,
                                         columnNumber: 13
                                     }, this),
                                     beat.tip ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1153,7 +1157,7 @@ function SandboxInstructor() {
                                         children: beat.tip
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 231,
+                                        lineNumber: 257,
                                         columnNumber: 25
                                     }, this) : null,
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1165,12 +1169,12 @@ function SandboxInstructor() {
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                            lineNumber: 234,
+                                            lineNumber: 260,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 233,
+                                        lineNumber: 259,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1183,19 +1187,19 @@ function SandboxInstructor() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 236,
+                                        lineNumber: 262,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 223,
+                                lineNumber: 249,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 214,
+                        lineNumber: 240,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1207,15 +1211,26 @@ function SandboxInstructor() {
                         "aria-label": "Products",
                         children: products.map((product)=>{
                             const Icon = product.icon;
+                            const interactive = product.selectable;
                             return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
                                 className: [
                                     'sandbox-coach__product',
                                     product.highlighted ? 'is-spotlight' : '',
                                     product.active ? 'is-active' : '',
-                                    product.locked ? 'is-locked' : '',
-                                    product.done ? 'is-done' : ''
+                                    product.done ? 'is-done' : '',
+                                    interactive ? 'is-pickable' : ''
                                 ].filter(Boolean).join(' '),
                                 children: [
+                                    interactive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        className: "sandbox-coach__product-hit",
+                                        onClick: ()=>product.key === 'protocol' ? goToProtocolPhase() : goToManagerPhase(),
+                                        "aria-label": product.key === 'protocol' ? 'Skip to Liquidity Protocol' : 'Stay on Liquidity Manager path'
+                                    }, void 0, false, {
+                                        fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
+                                        lineNumber: 295,
+                                        columnNumber: 19
+                                    }, this) : null,
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: "sandbox-coach__product-icon",
                                         "aria-hidden": "true",
@@ -1224,12 +1239,12 @@ function SandboxInstructor() {
                                             strokeWidth: 1.75
                                         }, void 0, false, {
                                             fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                            lineNumber: 268,
+                                            lineNumber: 309,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 267,
+                                        lineNumber: 308,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1239,27 +1254,27 @@ function SandboxInstructor() {
                                                 children: product.audience
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                                lineNumber: 271,
+                                                lineNumber: 312,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                                 children: product.title
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                                lineNumber: 272,
+                                                lineNumber: 313,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 children: product.text
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                                lineNumber: 273,
+                                                lineNumber: 314,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 270,
+                                        lineNumber: 311,
                                         columnNumber: 17
                                     }, this),
                                     product.done ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1267,33 +1282,33 @@ function SandboxInstructor() {
                                         children: "Done"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 276,
+                                        lineNumber: 317,
                                         columnNumber: 19
                                     }, this) : product.highlighted ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: "sandbox-coach__pointer",
                                         children: "Start here"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 278,
+                                        lineNumber: 319,
                                         columnNumber: 19
-                                    }, this) : product.locked ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "sandbox-coach__later",
-                                        children: "Later"
+                                    }, this) : product.key === 'protocol' && !protocolPhase ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "sandbox-coach__pointer is-skip",
+                                        children: "Skip anytime"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 280,
+                                        lineNumber: 321,
                                         columnNumber: 19
                                     }, this) : null
                                 ]
                             }, product.key, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 255,
+                                lineNumber: 282,
                                 columnNumber: 15
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 242,
+                        lineNumber: 268,
                         columnNumber: 9
                     }, this),
                     showCreds ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1305,7 +1320,7 @@ function SandboxInstructor() {
                                 children: "You will use"
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 289,
+                                lineNumber: 330,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1315,20 +1330,20 @@ function SandboxInstructor() {
                                         children: "Workmail"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 291,
+                                        lineNumber: 332,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("code", {
                                         children: DEMO.email
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 292,
+                                        lineNumber: 333,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 290,
+                                lineNumber: 331,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1338,26 +1353,26 @@ function SandboxInstructor() {
                                         children: "Password"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 295,
+                                        lineNumber: 336,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("code", {
                                         children: DEMO.password
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 296,
+                                        lineNumber: 337,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 294,
+                                lineNumber: 335,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 288,
+                        lineNumber: 329,
                         columnNumber: 11
                     }, this) : null,
                     showWallet ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1369,7 +1384,7 @@ function SandboxInstructor() {
                                 children: "Connect with"
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 303,
+                                lineNumber: 344,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1379,20 +1394,20 @@ function SandboxInstructor() {
                                         children: "Wallet"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 305,
+                                        lineNumber: 346,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("code", {
                                         children: WALLET_DEMO.wallet
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 306,
+                                        lineNumber: 347,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 304,
+                                lineNumber: 345,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1402,48 +1417,76 @@ function SandboxInstructor() {
                                         children: "Account"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 309,
+                                        lineNumber: 350,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("code", {
                                         children: WALLET_DEMO.account
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 310,
+                                        lineNumber: 351,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 308,
+                                lineNumber: 349,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 302,
+                        lineNumber: 343,
                         columnNumber: 11
                     }, this) : null,
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "sandbox-coach__actions",
                         children: [
-                            index > 0 && !isLaunch ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                type: "button",
-                                className: "sandbox-coach__ghost",
-                                onClick: back,
-                                children: "Back"
-                            }, void 0, false, {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "sandbox-coach__actions-left",
+                                children: [
+                                    index > 0 && !isLaunch ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        className: "sandbox-coach__ghost",
+                                        onClick: back,
+                                        children: "Back"
+                                    }, void 0, false, {
+                                        fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
+                                        lineNumber: 359,
+                                        columnNumber: 15
+                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                        href: "/",
+                                        className: "sandbox-coach__ghost",
+                                        children: "Exit to home"
+                                    }, void 0, false, {
+                                        fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
+                                        lineNumber: 363,
+                                        columnNumber: 15
+                                    }, this),
+                                    !protocolPhase ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        className: "sandbox-coach__skip",
+                                        onClick: goToProtocolPhase,
+                                        children: "Done with Manager — show Protocol"
+                                    }, void 0, false, {
+                                        fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
+                                        lineNumber: 368,
+                                        columnNumber: 15
+                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        className: "sandbox-coach__skip",
+                                        onClick: goToManagerPhase,
+                                        children: "Back to Manager path"
+                                    }, void 0, false, {
+                                        fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
+                                        lineNumber: 376,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 317,
-                                columnNumber: 13
-                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                href: "/",
-                                className: "sandbox-coach__ghost",
-                                children: "Exit to home"
-                            }, void 0, false, {
-                                fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 321,
-                                columnNumber: 13
+                                lineNumber: 357,
+                                columnNumber: 11
                             }, this),
                             !isLaunch ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
@@ -1454,20 +1497,20 @@ function SandboxInstructor() {
                                         children: (_beat_nextLabel = beat.nextLabel) !== null && _beat_nextLabel !== void 0 ? _beat_nextLabel : 'Continue'
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 328,
+                                        lineNumber: 388,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRight$3e$__["ChevronRight"], {
                                         size: 16
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 329,
+                                        lineNumber: 389,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 327,
+                                lineNumber: 387,
                                 columnNumber: 13
                             }, this) : protocolPhase ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                                 href: __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$website$2f$src$2f$lib$2f$urls$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PROTOCOL_SANDBOX_URL"],
@@ -1480,20 +1523,20 @@ function SandboxInstructor() {
                                         children: "Open Liquidity Protocol"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 341,
+                                        lineNumber: 401,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                         size: 16
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 342,
+                                        lineNumber: 402,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 332,
+                                lineNumber: 392,
                                 columnNumber: 13
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                                 href: __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$website$2f$src$2f$lib$2f$urls$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MANAGER_SANDBOX_URL"],
@@ -1506,32 +1549,32 @@ function SandboxInstructor() {
                                         children: "Open Liquidity Manager"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 354,
+                                        lineNumber: 414,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                         size: 16
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                        lineNumber: 355,
+                                        lineNumber: 415,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 345,
+                                lineNumber: 405,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 315,
+                        lineNumber: 356,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                lineNumber: 194,
+                lineNumber: 220,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
@@ -1543,7 +1586,7 @@ function SandboxInstructor() {
                         children: "Your path"
                     }, void 0, false, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 362,
+                        lineNumber: 422,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ol", {
@@ -1561,32 +1604,42 @@ function SandboxInstructor() {
                                             children: i + 1
                                         }, void 0, false, {
                                             fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                            lineNumber: 376,
+                                            lineNumber: 436,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("em", {
                                             children: item.kicker
                                         }, void 0, false, {
                                             fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                            lineNumber: 377,
+                                            lineNumber: 437,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                    lineNumber: 375,
+                                    lineNumber: 435,
                                     columnNumber: 15
                                 }, this)
                             }, item.id, false, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 365,
+                                lineNumber: 425,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 363,
+                        lineNumber: 423,
                         columnNumber: 9
                     }, this),
+                    !protocolPhase ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        className: "sandbox-coach__rail-skip",
+                        onClick: goToProtocolPhase,
+                        children: "Skip to Protocol →"
+                    }, void 0, false, {
+                        fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
+                        lineNumber: 443,
+                        columnNumber: 11
+                    }, this) : null,
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "sandbox-coach__rail-note",
                         children: [
@@ -1594,32 +1647,32 @@ function SandboxInstructor() {
                                 children: "Now"
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 383,
+                                lineNumber: 452,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                 children: beat.say
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                                lineNumber: 384,
+                                lineNumber: 453,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                        lineNumber: 382,
+                        lineNumber: 451,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-                lineNumber: 361,
+                lineNumber: 421,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/apps/website/src/components/SandboxInstructor.tsx",
-        lineNumber: 193,
+        lineNumber: 219,
         columnNumber: 5
     }, this);
 }

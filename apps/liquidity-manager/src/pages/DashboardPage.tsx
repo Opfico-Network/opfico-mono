@@ -84,6 +84,8 @@ import {
   isSandboxSession,
   isWorkflowNav,
   markInstructorDismissed,
+  markIntegrationWalked,
+  clearIntegrationWalked,
   setExploreMode,
 } from '../sandbox/demo';
 import { seedSandboxDeskDemand } from '../sandbox/seedDesk';
@@ -112,7 +114,8 @@ import { envelope } from '@opfico/liquidity-domain';
 import { BillingsView } from './BillingsView';
 import { ClearingHouseView } from './ClearingHouseView';
 import { LiveInstructor } from '../components/LiveInstructor';
-import { WEBSITE_SANDBOX_PROTOCOL_URL } from '../urls';
+import { WEBSITE_SANDBOX_PROTOCOL_URL, WEBSITE_SANDBOX_URL, PROTOCOL_SANDBOX_URL, PROTOCOL_DESK_URL } from '../urls';
+import { DeskSwitch } from '../components/DeskSwitch';
 import { LabView } from './LabView';
 import { MarketsView, type SyncedMarket } from './MarketsView';
 import { MembersView } from './MembersView';
@@ -404,12 +407,13 @@ function DashboardPageInner() {
     setExploreMode(true);
     setExploreModeState(true);
     clearSandboxWelcome();
+    markInstructorDismissed();
     setInstructorOpen(false);
     if (deskSyncPhase === 'ready') setDeskSyncPhase(null);
     status?.push({
       tone: 'success',
-      title: 'Exploring freely',
-      detail: 'Guided instructor paused. Tap “Guided sandbox” anytime to resume coaching.',
+      title: 'You’re free on the desk',
+      detail: 'Guide, Sandbox, and Manager↔Protocol stay in the header anytime.',
       durationMs: 5200,
     });
   }
@@ -418,12 +422,13 @@ function DashboardPageInner() {
     setExploreMode(false);
     setExploreModeState(false);
     clearInstructorDismissed();
+    clearIntegrationWalked();
     setInstructorOpen(true);
     status?.push({
-      tone: 'success',
-      title: 'Guided sandbox',
-      detail: 'Opfico instructor is back — follow the coach or explore free again anytime.',
-      durationMs: 4800,
+      tone: 'info',
+      title: 'Guide resumed',
+      detail: 'Follow the spotlight — or Explore freely anytime.',
+      durationMs: 3600,
     });
   }
 
@@ -1110,6 +1115,7 @@ function DashboardPageInner() {
     setExploreMode(false);
     setExploreModeState(false);
     clearInstructorDismissed();
+    markIntegrationWalked();
     setInstructorOpen(true);
     setActiveNav('workspace');
     status?.push({
@@ -1507,20 +1513,18 @@ function DashboardPageInner() {
         </div>
       </div>
       <StatusToasts />
-      {sandboxSession && exploreMode && !instructorOpen ? (
-        <button
-          type="button"
-          className="lm-explore-resume"
-          onClick={resumeGuidedSandbox}
-          aria-label="Resume guided sandbox instructor"
-        >
-          <MessageCircle size={15} strokeWidth={1.75} />
-          <span>
-            <strong>Guided sandbox</strong>
-            <em>Resume instructor</em>
-          </span>
-        </button>
-      ) : null}
+      <DeskSwitch
+        here="manager"
+        otherHref={sandboxSession ? PROTOCOL_SANDBOX_URL : PROTOCOL_DESK_URL}
+        otherLabel="Protocol"
+        sandboxHref={WEBSITE_SANDBOX_URL}
+        onGuide={() => {
+          if (instructorOpen) return;
+          resumeGuidedSandbox();
+        }}
+        guideLabel={instructorOpen ? 'Guiding…' : 'Guide'}
+        guideActive={instructorOpen}
+      />
       <LiveInstructor
         open={instructorOpen}
         sandboxSession={sandboxSession}
@@ -1591,10 +1595,7 @@ function DashboardPageInner() {
         }}
         onExploreFree={enterExploreMode}
         onDismiss={() => {
-          clearSandboxWelcome();
-          markInstructorDismissed();
-          setInstructorOpen(false);
-          if (deskSyncPhase === 'ready') setDeskSyncPhase(null);
+          enterExploreMode();
         }}
       />
     </div>

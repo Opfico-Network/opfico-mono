@@ -59,7 +59,7 @@ function liveSpark(seed: number, tick: number, base: number, amp: number, n = 16
 }
 
 /** Full-width workspace trade terminal — expands from the bottom on any page. */
-export function ExecutionTerminal() {
+export function ExecutionTerminal({ coachLock = false }: { coachLock?: boolean }) {
   const {
     state,
     quote,
@@ -146,7 +146,7 @@ export function ExecutionTerminal() {
     minQuoteSize: minSize,
   });
   const fillGate = evaluateRiskGate(state, 'fill');
-  const expanded = execTerminalOpen;
+  const expanded = execTerminalOpen && !coachLock;
   const moduleCount = (['quote', 'book', 'path', 'tape'] as ModuleId[]).filter(
     (id) => modules[id],
   ).length;
@@ -203,7 +203,13 @@ export function ExecutionTerminal() {
         type="button"
         className="pp-term-dock__bar"
         aria-expanded={expanded}
-        onClick={() => (expanded ? closeExecTerminal() : openExecTerminal())}
+        disabled={coachLock}
+        title={coachLock ? 'Terminal locked while the guide is open' : undefined}
+        onClick={() => {
+          if (coachLock) return;
+          if (expanded) closeExecTerminal();
+          else openExecTerminal();
+        }}
       >
         <span className="pp-term-dock__grip" aria-hidden="true" />
         <Radio size={15} strokeWidth={1.9} aria-hidden="true" />

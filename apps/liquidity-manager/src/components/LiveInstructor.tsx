@@ -8,7 +8,11 @@ import {
   Radio,
   X,
 } from 'lucide-react';
-import { scrollTourTarget } from './scrollTourTarget';
+import { queryTourTarget, scrollTourTarget } from './scrollTourTarget';
+import {
+  hasIntegrationWalked,
+  markIntegrationWalked,
+} from '../sandbox/demo';
 
 export type InstructorContext = {
   routerReady: boolean;
@@ -54,6 +58,8 @@ type Beat = {
   target?: string;
   primaryLabel: string;
   secondaryLabel?: string;
+  /** Optional click target when spotlight uses a larger surface */
+  clickTarget?: string;
   /** Dispatch app action */
   action?:
     | 'open-router'
@@ -72,67 +78,11 @@ type Beat = {
     | 'next'
     | 'wait'
     | 'click'
-    | 'express-next';
+    | 'express-next'
+    | 'finish-integration';
   /** When action is open-lab-tab */
   labTab?: NonNullable<InstructorContext['labTab']>;
   secondaryAction?: 'skip' | 'minimize' | 'back';
-};
-
-const STACK_PANELS = [
-  'engine',
-  'database',
-  'streaming',
-  'endpoints',
-  'language',
-  'environment',
-] as const;
-
-const STACK_PANEL_BEATS: Record<
-  (typeof STACK_PANELS)[number],
-  { say: string; tip: string; primaryLabel: string; nextLabel: string; target: string }
-> = {
-  engine: {
-    say: 'Engine — name the venue and pick how it matches orders.',
-    tip: 'One Tech Profile item at a time.',
-    primaryLabel: 'Fill Engine',
-    nextLabel: 'Next: Database',
-    target: '[data-lm-tour="router-tech-engine"]',
-  },
-  database: {
-    say: 'Database — Opfico uses your APIs, not direct DB access.',
-    tip: 'Nothing to type here.',
-    primaryLabel: 'Continue',
-    nextLabel: 'Next: Streaming',
-    target: '[data-lm-tour="router-tech-database"]',
-  },
-  streaming: {
-    say: 'Streaming — live quotes and fills need a real-time transport.',
-    tip: 'Usually WebSocket.',
-    primaryLabel: 'Fill Streaming',
-    nextLabel: 'Next: Endpoints',
-    target: '[data-lm-tour="router-tech-streaming"]',
-  },
-  endpoints: {
-    say: 'Endpoints — orders and balances need a request path (REST).',
-    tip: 'Pairs with streaming.',
-    primaryLabel: 'Fill Endpoints',
-    nextLabel: 'Next: Language',
-    target: '[data-lm-tour="router-tech-endpoints"]',
-  },
-  language: {
-    say: 'Language — labels SDK helpers for your engineers.',
-    tip: 'TypeScript for this demo.',
-    primaryLabel: 'Fill Language',
-    nextLabel: 'Next: Environment',
-    target: '[data-lm-tour="router-tech-language"]',
-  },
-  environment: {
-    say: 'Environment — Sandbox keeps this off live capital.',
-    tip: 'Then we authorize.',
-    primaryLabel: 'Fill Environment',
-    nextLabel: 'Continue to Authorize',
-    target: '[data-lm-tour="router-tech-environment"]',
-  },
 };
 
 const DESK_SYNC_BEATS: Record<
@@ -186,14 +136,6 @@ const DESK_SYNC_BEATS: Record<
 /** Short sandbox path — integration first, then each desk module → Protocol. */
 const EXPRESS_HOPS: Beat[] = [
   {
-    id: 'x-int',
-    say: 'Integration — your live Router links the venue to Opfico. Everything else waits on this.',
-    tip: 'Does: exchange connect. Why: Markets, Requestbook, and Force sync from it.',
-    target: '[data-lm-tour="mod-router"], [data-lm-tour="router-home"], .lm-router-home',
-    primaryLabel: 'Workspace',
-    action: 'open-workspace',
-  },
-  {
     id: 'x-ws',
     say: 'Workspace — command center once the integration is live.',
     tip: 'Does: overview. Why: every module hangs off this desk.',
@@ -213,8 +155,9 @@ const EXPRESS_HOPS: Beat[] = [
     id: 'x-rb',
     say: 'Requestbook — where liquidity demand is created. Campaign = multi-market basket. Broadcast = one market request.',
     tip: 'We’ll create a Broadcast together — the simplest liquidity request.',
-    target:
-      '[data-lm-tour="rb-ops-new-broadcast"], [data-lm-tour="rb-start-open_clob"], [data-lm-tour="rb-chooser"]',
+    target: '[data-lm-tour="rb-ops-desk"], [data-lm-tour="rb-chooser"]',
+    clickTarget:
+      '[data-lm-tour="rb-ops-new-broadcast"], [data-lm-tour="rb-start-open_clob"]',
     primaryLabel: 'Create Broadcast',
     action: 'click',
   },
@@ -245,8 +188,15 @@ const EXPRESS_HOPS: Beat[] = [
   {
     id: 'x-lab',
     say: 'Lab — surveillance, consensus, multisig before spend.',
-    tip: 'Manager pass done — Protocol is next.',
+    tip: 'Last module — then farewell.',
     target: '[data-lm-tour="lab-root"], [data-lm-tour="header-lab"]',
+    primaryLabel: 'Wrap up →',
+    action: 'express-next',
+  },
+  {
+    id: 'x-farewell',
+    say: 'Manager pass done. Explore free, or hop to Protocol as the maker.',
+    tip: 'Guide, Sandbox, and Manager↔Protocol stay in the header anytime.',
     primaryLabel: 'Continue to Protocol',
     action: 'continue-protocol',
   },
@@ -291,12 +241,76 @@ function broadcastCreateBeat(step: number): Beat {
     id: `x-rb-wiz-${i}`,
     say: copy.say,
     tip: copy.tip,
-    target: last
+    // Spotlight the whole wizard screen — not just the footer button.
+    target: '[data-lm-tour="rb-wizard"]',
+    clickTarget: last
       ? '[data-lm-tour="rb-wizard-launch"]'
       : '[data-lm-tour="rb-wizard-continue"]',
     primaryLabel: last ? 'Launch request' : 'Continue',
     action: 'click',
   };
+}
+
+function routerConfigBeats(
+  ctx: InstructorContext,
+  opts?: { review?: boolean },
+): Beat[] {
+  const review = opts?.review === true;
+  const step = ctx.routerStep ?? 0;
+  if (step >= 5) {
+    return [
+      {
+        id: 'r-done',
+        say: review ? 'Router done.' : 'Router live — desk sync next.',
+        tip: review ? 'Onto modules.' : 'Modules unlock after sync.',
+        primaryLabel: review ? 'Module hop' : 'Workspace',
+        action: review ? 'finish-integration' : 'dismiss',
+      },
+    ];
+  }
+  const stepBeats: Beat[] = [
+    {
+      id: 'r0',
+      say: review ? 'Tech Profile — venue stack.' : 'Tech Profile — one fill for the demo venue.',
+      tip: review ? 'Engine → env.' : 'Horizon · CLOB · Sandbox.',
+      target: '[data-lm-tour="router-stack"], [data-lm-tour="router-tech-engine"]',
+      primaryLabel: review ? 'Show' : 'Fill stack',
+      action: 'quickfill',
+    },
+    {
+      id: 'r1',
+      say: 'Authorize — demo keys.',
+      tip: 'Instant handshake.',
+      target: '[data-lm-tour="router-auth-method"], [data-lm-tour="router-auth"]',
+      primaryLabel: review ? 'Show' : 'Fill auth',
+      action: 'quickfill',
+    },
+    {
+      id: 'r2',
+      say: 'Endpoints — map & validate.',
+      tip: 'REST paths Opfico calls.',
+      target: '[data-lm-tour="router-interface"]',
+      primaryLabel: review ? 'Show' : 'Fill endpoints',
+      action: 'quickfill',
+    },
+    {
+      id: 'r3',
+      say: 'Policies — risk defaults.',
+      tip: 'Guardrails for demand.',
+      target: '[data-lm-tour="router-policies-routing"], [data-lm-tour="router-policies"]',
+      primaryLabel: review ? 'Show' : 'Fill policies',
+      action: 'quickfill',
+    },
+    {
+      id: 'r4',
+      say: review ? 'Deploy — already live.' : 'Deploy — ship & unlock desk.',
+      tip: review ? 'You’re set.' : 'Then Workspace syncs.',
+      target: '[data-lm-tour="router-deploy"]',
+      primaryLabel: review ? 'Open desk' : 'Fill deploy',
+      action: review ? 'finish-integration' : 'quickfill',
+    },
+  ];
+  return [stepBeats[Math.min(step, stepBeats.length - 1)]];
 }
 
 function beatsFor(ctx: InstructorContext): Beat[] {
@@ -320,92 +334,14 @@ function beatsFor(ctx: InstructorContext): Beat[] {
   }
 
   if (ctx.activeNav === 'router' && ctx.routerView === 'config') {
-    const step = ctx.routerStep ?? 0;
-    if (step >= 5) {
-      return [
-        {
-          id: 'r-done',
-          say: 'Integration live — desk hydrate starts next.',
-          tip: 'Router is connected. Modules unlock after sync.',
-          primaryLabel: 'Back to Workspace',
-          action: 'dismiss',
-        },
-      ];
-    }
-    if (step === 0) {
-      const panelRaw = ctx.techPanel ?? 'engine';
-      const panel = (STACK_PANELS as readonly string[]).includes(panelRaw)
-        ? (panelRaw as (typeof STACK_PANELS)[number])
-        : 'engine';
-      const copy = STACK_PANEL_BEATS[panel];
-      const panelIdx = STACK_PANELS.indexOf(panel) + 1;
-      return [
-        {
-          id: `r0-${panel}`,
-          say: `Integration · Tech Profile (${panelIdx}/${STACK_PANELS.length}) — ${copy.say}`,
-          tip: copy.tip,
-          target: copy.target,
-          primaryLabel: copy.primaryLabel,
-          action: 'quickfill',
-        },
-      ];
-    }
-    const stepBeats: Beat[] = [
-      {
-        id: 'r1',
-        say: 'Integration · Authorize — prove who calls the venue.',
-        tip: 'Demo keys only.',
-        target: '[data-lm-tour="router-auth-method"]',
-        primaryLabel: 'Fill auth',
-        action: 'quickfill',
-      },
-      {
-        id: 'r2',
-        say: 'Integration · Endpoints — what Opfico can call on your venue.',
-        tip: 'Standards handshake.',
-        target: '[data-lm-tour="router-interface"]',
-        primaryLabel: 'Fill endpoints',
-        action: 'quickfill',
-      },
-      {
-        id: 'r3',
-        say: 'Integration · Policies — default risk and routing for demand.',
-        tip: 'Required before deploy.',
-        target: '[data-lm-tour="router-policies-routing"]',
-        primaryLabel: 'Fill policies',
-        action: 'quickfill',
-      },
-      {
-        id: 'r4',
-        say: 'Integration · Deploy — ship the Router and unlock the desk.',
-        tip: 'Then Workspace hydrates.',
-        target: '[data-lm-tour="router-deploy"]',
-        primaryLabel: 'Fill deploy',
-        action: 'quickfill',
-      },
-    ];
-    return [stepBeats[Math.min(step - 1, stepBeats.length - 1)]];
+    return routerConfigBeats(ctx);
   }
 
   return [
     {
       id: 'w0',
-      say: 'First — the integration. A Router connects your exchange to Opfico.',
-      tip: 'Without it, Markets and Requestbook stay dark.',
-      primaryLabel: 'Continue',
-      action: 'next',
-    },
-    {
-      id: 'w1',
-      say: 'I’ll walk the integration: Tech Profile → Auth → Endpoints → Policies → Deploy.',
-      tip: 'Demo quick-fills — you tap, I fill.',
-      primaryLabel: 'Show me where',
-      action: 'next',
-    },
-    {
-      id: 'w2',
-      say: 'Open Configure Router — start the venue integration.',
-      tip: 'Follow the spotlight.',
+      say: 'Router first — one quick pass. Open Configure.',
+      tip: '5 fills: Tech → Auth → Endpoints → Policies → Deploy.',
       target: '[data-lm-tour="workspace-configure"]',
       primaryLabel: 'Configure Router',
       action: 'open-router',
@@ -457,7 +393,7 @@ function Spotlight({ selector }: { selector?: string }) {
       return;
     }
     const measure = () => {
-      const el = document.querySelector(selector);
+      const el = queryTourTarget(selector);
       if (!el) {
         setBox(null);
         return;
@@ -552,6 +488,7 @@ export function LiveInstructor({
 }) {
   const [workspaceBeat, setWorkspaceBeat] = useState(0);
   const [expressHop, setExpressHop] = useState(0);
+  const [integrationWalk, setIntegrationWalk] = useState(false);
   const [minimized, setMinimized] = useState(false);
   const [pop, setPop] = useState(true);
   const [filling, setFilling] = useState(false);
@@ -567,6 +504,7 @@ export function LiveInstructor({
   const continueLockRef = useRef(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const rbPrevModeRef = useRef<InstructorContext['rbMode']>(null);
+  const integrationOpenRef = useRef(false);
   const clock = useClock();
 
   const deskSyncingPhase =
@@ -574,7 +512,8 @@ export function LiveInstructor({
     context.deskSyncPhase != null &&
     context.deskSyncPhase !== 'ready';
 
-  const onExpressCoach = context.routerReady && !deskSyncingPhase;
+  const onExpressCoach =
+    context.routerReady && !deskSyncingPhase && !integrationWalk;
   const creatingDemand =
     onExpressCoach &&
     expressHop === RB_CREATE_HOP &&
@@ -582,6 +521,20 @@ export function LiveInstructor({
     context.rbMode === 'create';
 
   const sequence = useMemo(() => {
+    if (integrationWalk) {
+      if (context.activeNav === 'router' && context.routerView === 'config') {
+        return routerConfigBeats(context, { review: true });
+      }
+      return [
+        {
+          id: 'int-open',
+          say: 'Opening Router — quick pass over how it’s built.',
+          tip: 'Tech → Auth → Endpoints → Policies → Deploy.',
+          primaryLabel: 'Open Router',
+          action: 'open-router' as const,
+        },
+      ];
+    }
     if (creatingDemand) {
       return [broadcastCreateBeat(context.rbStep ?? 0)];
     }
@@ -589,36 +542,28 @@ export function LiveInstructor({
       return [EXPRESS_HOPS[Math.min(expressHop, EXPRESS_HOPS.length - 1)]];
     }
     return beatsFor(context);
-  }, [context, onExpressCoach, expressHop, creatingDemand]);
+  }, [context, onExpressCoach, expressHop, creatingDemand, integrationWalk]);
 
   const beatIndex =
+    integrationWalk ||
     context.routerReady ||
     (context.activeNav === 'router' && context.routerView === 'config') ||
     onExpressCoach
       ? 0
       : Math.min(workspaceBeat, sequence.length - 1);
   const beat = sequence[beatIndex] ?? sequence[0];
-  const stackPanelId =
-    context.routerStep === 0 &&
-    context.techPanel &&
-    (STACK_PANELS as readonly string[]).includes(context.techPanel)
-      ? (context.techPanel as (typeof STACK_PANELS)[number])
-      : null;
-  const stackCopy = stackPanelId ? STACK_PANEL_BEATS[stackPanelId] : null;
   const activeFill = fillItems.find((item) => item.status === 'active');
   const speakKey = filling
     ? `fill-${activeFill?.index ?? 'x'}`
     : fillReady
       ? `ready-${beat?.id}`
-      : `${beat?.id ?? 'x'}-x${expressHop}-${context.rbStep ?? ''}`;
+      : `${beat?.id ?? 'x'}-x${expressHop}-${context.rbStep ?? ''}-i${integrationWalk ? 1 : 0}`;
   const speakText = filling
     ? activeExplain
-      ? `${activeExplain.label}. ${activeExplain.does}`
+      ? activeExplain.happening || activeExplain.does
       : 'Filling…'
     : fillReady
-      ? stackCopy
-        ? `Done. ${stackCopy.nextLabel} when ready.`
-        : 'Done — continue when ready.'
+      ? 'Next →'
       : beat?.say ?? '';
   const { typed, done } = useTyped(speakText, speakKey);
   const spotlight = filling ? fillTarget || beat?.target : beat?.target;
@@ -627,17 +572,19 @@ export function LiveInstructor({
     if (context.deskSyncPhase === 'ready') setExpressHop(0);
   }, [context.deskSyncPhase]);
 
-  /** Hop 0 = Integration — land on the live Router so the beat isn't talking to Workspace. */
-  const openedIntegrationRef = useRef(false);
+  /** Skip re-walking Router after first deploy — go straight to module hop. */
   useEffect(() => {
-    if (!open || !onExpressCoach || expressHop !== 0) {
-      if (expressHop !== 0) openedIntegrationRef.current = false;
-      return;
-    }
-    if (openedIntegrationRef.current) return;
-    openedIntegrationRef.current = true;
-    onOpenRouterHome?.();
-  }, [open, onExpressCoach, expressHop, onOpenRouterHome]);
+    if (!open || !sandboxSession || !context.routerReady || deskSyncingPhase) return;
+    if (hasIntegrationWalked()) return;
+    markIntegrationWalked();
+  }, [open, sandboxSession, context.routerReady, deskSyncingPhase]);
+
+  useEffect(() => {
+    if (!open || !integrationWalk) return;
+    if (integrationOpenRef.current) return;
+    integrationOpenRef.current = true;
+    onOpenRouter();
+  }, [open, integrationWalk, onOpenRouter]);
 
   /** After Broadcast wizard launches, land on the “demand is live” hop. */
   useEffect(() => {
@@ -797,11 +744,21 @@ export function LiveInstructor({
     }
     const action = beat.action ?? 'next';
     if (action === 'dismiss') {
+      if (context.activeNav === 'router' && context.routerView === 'config') {
+        markIntegrationWalked();
+      }
       onDismiss();
       return;
     }
     if (action === 'open-router') {
       onOpenRouter();
+      return;
+    }
+    if (action === 'finish-integration') {
+      markIntegrationWalked();
+      setIntegrationWalk(false);
+      setExpressHop(0);
+      onOpenWorkspace?.();
       return;
     }
     if (action === 'open-router-home') {
@@ -853,10 +810,10 @@ export function LiveInstructor({
       return;
     }
     if (action === 'click') {
-      const selector = beat.target;
+      const selector = beat.clickTarget || beat.target;
       if (selector) {
-        const el = document.querySelector(selector);
-        if (el instanceof HTMLElement) el.click();
+        const el = queryTourTarget(selector);
+        if (el) el.click();
       }
       return;
     }
@@ -881,8 +838,9 @@ export function LiveInstructor({
     : deskSyncing
       ? 'Syncing…'
       : fillReady
-        ? stackCopy?.nextLabel ??
-          (context.routerStep === 4 ? 'Deploy & finish' : 'Continue to next step')
+        ? context.routerStep === 4
+          ? 'Deploy & finish'
+          : 'Next step →'
         : beat.primaryLabel;
 
   const statusLabel = filling
@@ -946,7 +904,10 @@ export function LiveInstructor({
             >
               <Minimize2 size={14} />
             </button>
-            <button type="button" aria-label="Dismiss instructor" onClick={onDismiss}>
+            <button type="button" aria-label="Dismiss instructor" onClick={() => {
+              if (onExploreFree) onExploreFree();
+              else onDismiss();
+            }}>
               <X size={14} />
             </button>
           </div>
@@ -1015,12 +976,8 @@ export function LiveInstructor({
           {filling && activeExplain ? (
             <div className="lm-instructor__explain" aria-live="polite">
               <p>
-                <strong>Does</strong>
-                <span>{activeExplain.does}</span>
-              </p>
-              <p>
-                <strong>Why</strong>
-                <span>{activeExplain.why}</span>
+                <strong>Now</strong>
+                <span>{activeExplain.happening || activeExplain.does}</span>
               </p>
             </div>
           ) : null}
@@ -1062,23 +1019,32 @@ export function LiveInstructor({
                   )} / ${fillItems.length || '…'}`
                 : deskSyncing
                   ? `Desk sync ${Math.round(context.deskSyncProgress)}%`
-                  : onExpressCoach
-                    ? creatingDemand
-                      ? `Create ${(context.rbStep ?? 0) + 1} / ${BCAST_CREATE_BEATS.length}`
-                      : `Module ${expressHop + 1} / ${EXPRESS_HOPS.length}`
+                  : integrationWalk
+                    ? 'Router'
+                    : onExpressCoach
+                    ? beat?.id === 'x-farewell'
+                      ? 'Farewell'
+                      : creatingDemand
+                        ? `Create ${(context.rbStep ?? 0) + 1} / ${BCAST_CREATE_BEATS.length}`
+                        : `Module ${expressHop + 1} / ${EXPRESS_HOPS.length}`
                     : 'Guided live session'}
             </span>
             {sandboxSession && onExploreFree ? (
               <button
                 type="button"
-                className="lm-instructor__explore"
+                className={[
+                  'lm-instructor__explore',
+                  beat?.id === 'x-farewell' ? 'is-emphasis' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 onClick={onExploreFree}
                 disabled={filling || deskSyncing}
               >
-                Explore on my own
+                {beat?.id === 'x-farewell' ? 'Explore freely' : 'Explore on my own'}
               </button>
             ) : null}
-            {sandboxSession && onContinueProtocol ? (
+            {sandboxSession && onContinueProtocol && beat?.id !== 'x-farewell' ? (
               <button
                 type="button"
                 className="lm-instructor__protocol-skip"

@@ -23,6 +23,7 @@ function preferredPanes(el: HTMLElement): HTMLElement[] {
     el.closest('.lm-router__tech'),
     el.closest('.lm-router__endpoint-inspector'),
     el.closest('.lm-router__iface-terminal-body'),
+    el.closest('[data-lm-tour="rb-wizard"]'),
     document.querySelector('.lm-router__form-scroll'),
     document.querySelector('.lm-canvas-scroll__viewport'),
   ];
@@ -45,13 +46,35 @@ function alignInParent(parent: HTMLElement, el: HTMLElement, behavior: ScrollBeh
   return true;
 }
 
+/** Resolve first matching element from a comma-separated selector list. */
+export function queryTourTarget(selector: string): HTMLElement | null {
+  const parts = selector
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  for (const part of parts) {
+    const el = document.querySelector(part);
+    if (el instanceof HTMLElement) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 || rect.height > 0 || el.offsetParent !== null) {
+        return el;
+      }
+    }
+  }
+  for (const part of parts) {
+    const el = document.querySelector(part);
+    if (el instanceof HTMLElement) return el;
+  }
+  return null;
+}
+
 /**
  * Scroll every relevant pane so a tour target is visible, then the overlay
  * spotlight can track it. Handles nested ScrollHint / canvas / profile rails.
  */
 export function scrollTourTarget(selector: string) {
-  const el = document.querySelector(selector);
-  if (!(el instanceof HTMLElement)) return;
+  const el = queryTourTarget(selector);
+  if (!el) return;
 
   const unique = Array.from(
     new Set<HTMLElement>([...scrollParentsOf(el), ...preferredPanes(el)]),

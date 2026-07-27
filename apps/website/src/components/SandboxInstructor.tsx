@@ -54,7 +54,7 @@ const MANAGER_BEATS: Beat[] = [
   {
     id: 'go',
     kicker: 'Your move',
-    say: 'Open Liquidity Manager, sign in, configure the Router if asked — then I’ll hop you through each module.',
+    say: 'Open Liquidity Manager, sign in, configure the Router if asked — then I’ll hop modules.',
     tip: 'Click the red button when ready.',
   },
 ];
@@ -70,14 +70,14 @@ const PROTOCOL_BEATS: Beat[] = [
   {
     id: 'protocol-why',
     kicker: 'Step 2 of 2',
-    say: 'Connect a wallet, hop Makerbook → Positions → Trading → Risk → Clearance — then explore free.',
-    tip: 'Simulated MetaMask · LiquidityProvider.eth',
+    say: 'You’re the LP degen now — one-tap MetaMask, then Makerbook → Positions → Trading → Risk → Clearance.',
+    tip: 'LiquidityProvider.eth primed · no 8-step wizard',
     nextLabel: 'Open Protocol',
   },
   {
     id: 'protocol-go',
     kicker: 'Your move',
-    say: 'Open Liquidity Protocol now. Connect the demo wallet — I’ll guide the short feature hop, then you’re on self-drive.',
+    say: 'Open Protocol. Plug in once — I’ll hop the desk, then you’re on self-drive earning vs prediction-market demand.',
     tip: 'Click the red button when ready.',
   },
 ];

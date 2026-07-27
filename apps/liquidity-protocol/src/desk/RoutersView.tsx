@@ -22,7 +22,7 @@ export function RoutersView() {
     !['agency', 'factory'].includes(state.progress.rankId);
 
   return (
-    <div className="pp-view">
+    <div className="pp-view" data-protocol-tour="dash-routers">
       {factoryLocked ? (
         <DirectionCue
           tone="info"

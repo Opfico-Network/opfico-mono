@@ -53,7 +53,7 @@ export function PortsView() {
   }
 
   return (
-    <div className="pp-view pp-ports" data-live>
+    <div className="pp-view pp-ports" data-protocol-tour="dash-ports" data-live>
       <header className="lm-command pp-ports__command">
         <div className="pp-command__who">
           <strong className="pp-command__live">

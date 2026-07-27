@@ -39,6 +39,7 @@ export function ProtocolRail({ activeNav, onNavigate }: Props) {
             onClick={() => onNavigate(item.id)}
             aria-label={item.label}
             aria-current={active ? 'page' : undefined}
+            data-protocol-tour={`rail-${item.id}`}
           >
             <span
               className={`lm-rail__icon lm-rail__icon--${item.tone}`}

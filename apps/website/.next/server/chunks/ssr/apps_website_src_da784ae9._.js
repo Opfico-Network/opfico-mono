@@ -309,21 +309,12 @@ function HomeNav() {
                         className: "home-nav__actions",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                                href: "/liquidity-manager",
-                                className: "home-nav__login",
-                                children: "For operators"
-                            }, void 0, false, {
-                                fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 206,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                 href: "/sandbox",
                                 className: "btn-primary btn-primary--sm home-nav__cta",
                                 children: "Sandbox"
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 209,
+                                lineNumber: 206,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -336,18 +327,18 @@ function HomeNav() {
                                     size: 22
                                 }, void 0, false, {
                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                    lineNumber: 219,
+                                    lineNumber: 216,
                                     columnNumber: 21
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Menu$3e$__["Menu"], {
                                     size: 22
                                 }, void 0, false, {
                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                    lineNumber: 219,
+                                    lineNumber: 216,
                                     columnNumber: 39
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 212,
+                                lineNumber: 209,
                                 columnNumber: 11
                             }, this)
                         ]
@@ -383,7 +374,7 @@ function HomeNav() {
                                                 children: "Products"
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 230,
+                                                lineNumber: 227,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -391,13 +382,13 @@ function HomeNav() {
                                                 children: "Three surfaces. One liquidity network for operators, providers, and builders."
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 231,
+                                                lineNumber: 228,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 229,
+                                        lineNumber: 226,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -422,12 +413,12 @@ function HomeNav() {
                                                             strokeWidth: 1.75
                                                         }, void 0, false, {
                                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                            lineNumber: 254,
+                                                            lineNumber: 251,
                                                             columnNumber: 27
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                        lineNumber: 253,
+                                                        lineNumber: 250,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -441,7 +432,7 @@ function HomeNav() {
                                                                         children: product.title
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                        lineNumber: 258,
+                                                                        lineNumber: 255,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     product.soon ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -449,20 +440,20 @@ function HomeNav() {
                                                                         children: "Soon"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                        lineNumber: 260,
+                                                                        lineNumber: 257,
                                                                         columnNumber: 31
                                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "home-nav__product-audience",
                                                                         children: product.audience
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                        lineNumber: 262,
+                                                                        lineNumber: 259,
                                                                         columnNumber: 31
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                lineNumber: 257,
+                                                                lineNumber: 254,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -470,7 +461,7 @@ function HomeNav() {
                                                                 children: product.text
                                                             }, void 0, false, {
                                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                lineNumber: 265,
+                                                                lineNumber: 262,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -481,37 +472,37 @@ function HomeNav() {
                                                                         size: 14
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                        lineNumber: 268,
+                                                                        lineNumber: 265,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                                lineNumber: 266,
+                                                                lineNumber: 263,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                        lineNumber: 256,
+                                                        lineNumber: 253,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, product.key, true, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 240,
+                                                lineNumber: 237,
                                                 columnNumber: 23
                                             }, this);
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 236,
+                                        lineNumber: 233,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 228,
+                                lineNumber: 225,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
@@ -522,7 +513,7 @@ function HomeNav() {
                                         children: "Sandbox"
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 278,
+                                        lineNumber: 275,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -530,7 +521,7 @@ function HomeNav() {
                                         children: "A live instructor walks you through both products."
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 279,
+                                        lineNumber: 276,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -538,7 +529,7 @@ function HomeNav() {
                                         children: "Start with Liquidity Manager demo login, then open the operator workspace — Protocol comes next."
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 282,
+                                        lineNumber: 279,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -554,13 +545,13 @@ function HomeNav() {
                                                         size: 14
                                                     }, void 0, false, {
                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                        lineNumber: 293,
+                                                        lineNumber: 290,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 287,
+                                                lineNumber: 284,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -570,35 +561,35 @@ function HomeNav() {
                                                 children: "Start guided sandbox"
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 295,
+                                                lineNumber: 292,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 286,
+                                        lineNumber: 283,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 277,
+                                lineNumber: 274,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                        lineNumber: 227,
+                        lineNumber: 224,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                    lineNumber: 226,
+                    lineNumber: 223,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                lineNumber: 225,
+                lineNumber: 222,
                 columnNumber: 9
             }, this) : null,
             open ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -622,13 +613,13 @@ function HomeNav() {
                                             className: mobileGroup === 'products' ? 'is-open' : ''
                                         }, void 0, false, {
                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                            lineNumber: 320,
+                                            lineNumber: 317,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                    lineNumber: 313,
+                                    lineNumber: 310,
                                     columnNumber: 15
                                 }, this),
                                 mobileGroup === 'products' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -651,12 +642,12 @@ function HomeNav() {
                                                         strokeWidth: 1.75
                                                     }, void 0, false, {
                                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                        lineNumber: 337,
+                                                        lineNumber: 334,
                                                         columnNumber: 27
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                    lineNumber: 336,
+                                                    lineNumber: 333,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -665,38 +656,38 @@ function HomeNav() {
                                                             children: product.title
                                                         }, void 0, false, {
                                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                            lineNumber: 340,
+                                                            lineNumber: 337,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: product.text
                                                         }, void 0, false, {
                                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                            lineNumber: 341,
+                                                            lineNumber: 338,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                    lineNumber: 339,
+                                                    lineNumber: 336,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, product.key, true, {
                                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                            lineNumber: 327,
+                                            lineNumber: 324,
                                             columnNumber: 23
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                    lineNumber: 323,
+                                    lineNumber: 320,
                                     columnNumber: 17
                                 }, this) : null
                             ]
                         }, void 0, true, {
                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                            lineNumber: 312,
+                            lineNumber: 309,
                             columnNumber: 13
                         }, this),
                         MENUS.map((menu)=>{
@@ -716,13 +707,13 @@ function HomeNav() {
                                                 className: expanded ? 'is-open' : ''
                                             }, void 0, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 361,
+                                                lineNumber: 358,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 354,
+                                        lineNumber: 351,
                                         columnNumber: 19
                                     }, this),
                                     expanded ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -733,7 +724,7 @@ function HomeNav() {
                                                 children: item.label
                                             }, item.href, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 367,
+                                                lineNumber: 364,
                                                 columnNumber: 27
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                                 href: item.href,
@@ -741,30 +732,21 @@ function HomeNav() {
                                                 children: item.label
                                             }, item.href, false, {
                                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                                lineNumber: 371,
+                                                lineNumber: 368,
                                                 columnNumber: 27
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                        lineNumber: 364,
+                                        lineNumber: 361,
                                         columnNumber: 21
                                     }, this) : null
                                 ]
                             }, menu.key, true, {
                                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                                lineNumber: 353,
+                                lineNumber: 350,
                                 columnNumber: 17
                             }, this);
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                            href: "/liquidity-manager",
-                            onClick: ()=>setOpen(false),
-                            children: "For operators"
-                        }, void 0, false, {
-                            fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                            lineNumber: 382,
-                            columnNumber: 13
-                        }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                             href: "/sandbox",
                             className: "btn-primary home-nav__drawer-cta",
@@ -772,18 +754,18 @@ function HomeNav() {
                             children: "Sandbox"
                         }, void 0, false, {
                             fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                            lineNumber: 385,
+                            lineNumber: 379,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                    lineNumber: 311,
+                    lineNumber: 308,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/apps/website/src/components/HomeNav.tsx",
-                lineNumber: 310,
+                lineNumber: 307,
                 columnNumber: 9
             }, this) : null
         ]
