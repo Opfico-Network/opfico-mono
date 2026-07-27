@@ -1,0 +1,12 @@
+.opfico-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--opfico-text-secondary);
+  font-size: var(--opfico-fs-sm);
+  font-weight: var(--opfico-weight);
+}
+
+.opfico-back:hover {
+  color: var(--opfico-text-primary);
+}

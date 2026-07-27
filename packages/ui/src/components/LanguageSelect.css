@@ -1,0 +1,21 @@
+.opfico-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--opfico-border);
+  border-radius: var(--opfico-radius-btn);
+  background: var(--opfico-bg-form);
+  color: var(--opfico-text-secondary);
+  font-size: var(--opfico-fs-sm);
+  font-weight: var(--opfico-weight);
+  transition:
+    border-color var(--opfico-transition),
+    color var(--opfico-transition);
+}
+
+.opfico-lang:hover {
+  border-color: var(--opfico-border-strong);
+  color: var(--opfico-text-primary);
+}

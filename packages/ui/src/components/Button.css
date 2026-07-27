@@ -1,0 +1,147 @@
+.opfico-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: var(--opfico-button-height);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--opfico-radius-btn);
+  font-size: var(--opfico-fs-md);
+  font-weight: var(--opfico-weight);
+  line-height: var(--opfico-lh-normal);
+  letter-spacing: var(--opfico-tracking);
+  transition:
+    background-color var(--opfico-transition),
+    border-color var(--opfico-transition),
+    color var(--opfico-transition),
+    transform var(--opfico-transition);
+}
+
+.opfico-btn--full {
+  width: 100%;
+}
+
+.opfico-btn--primary {
+  background: var(--opfico-red);
+  color: #fff;
+}
+
+.opfico-btn--primary:hover:not(:disabled) {
+  background: var(--opfico-red-hover);
+}
+
+.opfico-btn--primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.opfico-btn--secondary {
+  background: var(--opfico-bg-form);
+  color: var(--opfico-link);
+  border: 1px solid var(--opfico-link);
+}
+
+.opfico-btn--secondary:hover:not(:disabled) {
+  background: var(--opfico-bg-info);
+}
+
+.opfico-btn--ghost {
+  background: transparent;
+  color: var(--opfico-text-secondary);
+}
+
+.opfico-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.opfico-btn-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.opfico-btn-wrap--full {
+  width: 100%;
+}
+
+.opfico-btn-wrap--full .opfico-btn {
+  width: 100%;
+}
+
+.opfico-btn--loading {
+  pointer-events: none;
+  cursor: wait;
+}
+
+.opfico-btn__icon:empty {
+  display: none;
+}
+
+.opfico-btn__icon svg {
+  width: 1.125rem !important;
+  height: 1.125rem !important;
+}
+
+.opfico-btn__spinner {
+  animation: opfico-btn-spin 0.75s linear infinite;
+}
+
+.opfico-btn__wait {
+  display: grid;
+  gap: 0.28rem;
+  width: 100%;
+}
+
+.opfico-btn__wait-track {
+  display: block;
+  height: 0.28rem;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.opfico-btn__wait-track > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--opfico-red, #b91c1c);
+  transition: width 80ms linear;
+}
+
+.opfico-btn__wait-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--opfico-text-secondary, #64748b);
+}
+
+.opfico-btn__wait-meta strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--opfico-text, #0f172a);
+}
+
+.opfico-btn__wait-meta em {
+  font-style: normal;
+  font-weight: 650;
+}
+
+@keyframes opfico-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opfico-btn__spinner {
+    animation: none;
+  }
+
+  .opfico-btn__wait-track > i {
+    transition: none;
+  }
+}

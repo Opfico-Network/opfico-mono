@@ -1,0 +1,213 @@
+/* [project]/apps/website/src/components/HeroOrbit.css [app-client] (css) */
+.hero-orbit {
+  --orbit-duration: 56s;
+  --orbit-count: 7;
+  --orbit-radius: min(226px, 42vw);
+  aspect-ratio: 1;
+  width: min(100%, 540px);
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+.hero-orbit__glow {
+  filter: blur(10px);
+  z-index: 0;
+  background: radial-gradient(circle, rgba(255, 59, 48, .2) 0%, rgba(255, 59, 48, 0) 70%);
+  border-radius: 50%;
+  animation: 4.5s ease-in-out infinite hero-orbit-glow;
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 22%;
+  right: 22%;
+}
+
+.hero-orbit__ring {
+  animation: hero-orbit-spin var(--orbit-duration) linear infinite;
+  z-index: 1;
+  border: 1px dashed rgba(148, 163, 184, .4);
+  border-radius: 50%;
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 10%;
+  right: 10%;
+}
+
+.hero-orbit__ring--mid {
+  border-style: solid;
+  border-color: rgba(255, 59, 48, .12);
+  animation-duration: 72s;
+  animation-direction: reverse;
+  top: 18%;
+  bottom: 18%;
+  left: 18%;
+  right: 18%;
+}
+
+.hero-orbit__ring--inner {
+  border-color: rgba(148, 163, 184, .28);
+  animation-duration: 42s;
+  top: 28%;
+  bottom: 28%;
+  left: 28%;
+  right: 28%;
+}
+
+.hero-orbit__core {
+  z-index: 4;
+  pointer-events: none;
+  place-items: center;
+  display: grid;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.hero-orbit__circle {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: none;
+  border-radius: 50%;
+  width: 30%;
+  height: auto;
+  animation: 3.8s ease-in-out infinite hero-orbit-pulse;
+  box-shadow: 0 14px 36px rgba(255, 59, 48, .22);
+}
+
+.hero-orbit__satellites {
+  z-index: 3;
+  animation: hero-orbit-spin var(--orbit-duration) linear infinite;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.hero-orbit__item {
+  --slot: calc(var(--i) * (360deg / var(--orbit-count)));
+  width: 7.5rem;
+  transform: translate(-50%, -50%) rotate(var(--slot)) translateY(calc(-1 * var(--orbit-radius)));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.hero-orbit__item-inner {
+  text-align: center;
+  width: 7.5rem;
+  transform: rotate(calc(var(--slot) * -1));
+  animation: hero-orbit-counter var(--orbit-duration) linear infinite;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  display: flex;
+}
+
+.hero-orbit__icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  color: var(--opfico-red);
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  line-height: 0;
+  display: inline-flex;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .08);
+}
+
+.hero-orbit__icon > svg {
+  max-width: none;
+  margin: 0;
+  display: block;
+}
+
+.hero-orbit__icon.is-filled {
+  background: var(--opfico-red);
+  color: #fff;
+  border-color: var(--opfico-red);
+}
+
+.hero-orbit__label {
+  letter-spacing: var(--opfico-tracking);
+  color: #4b5563;
+  white-space: nowrap;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@keyframes hero-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-orbit-counter {
+  from {
+    transform: rotate(calc(var(--slot) * -1));
+  }
+
+  to {
+    transform: rotate(calc(var(--slot) * -1 - 360deg));
+  }
+}
+
+@keyframes hero-orbit-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hero-orbit-glow {
+  0%, 100% {
+    opacity: .7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit__glow, .hero-orbit__ring, .hero-orbit__circle, .hero-orbit__satellites, .hero-orbit__item-inner {
+    animation: none;
+  }
+
+  .hero-orbit__item-inner {
+    transform: rotate(calc(var(--slot) * -1));
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-orbit__label {
+    display: none;
+  }
+
+  .hero-orbit__item {
+    width: 2.5rem;
+  }
+
+  .hero-orbit__item-inner {
+    width: auto;
+  }
+
+  .hero-orbit__circle {
+    width: 34%;
+  }
+}
+
+/*# sourceMappingURL=apps_website_src_components_HeroOrbit_css_bad6b30c._.single.css.map*/

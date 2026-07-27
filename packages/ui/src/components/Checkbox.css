@@ -1,0 +1,52 @@
+.opfico-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.opfico-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opfico-checkbox__box {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1rem;
+  border-radius: var(--opfico-radius, 3px);
+  border: 1.5px solid var(--opfico-border-strong);
+  background: var(--opfico-input-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  flex-shrink: 0;
+  transition:
+    background-color var(--opfico-transition),
+    border-color var(--opfico-transition),
+    color var(--opfico-transition);
+}
+
+.opfico-checkbox__input:checked + .opfico-checkbox__box {
+  background: var(--opfico-red);
+  border-color: var(--opfico-red);
+  color: #fff;
+}
+
+.opfico-checkbox__input:focus-visible + .opfico-checkbox__box {
+  box-shadow: var(--opfico-focus-ring);
+}
+
+.opfico-checkbox__label {
+  font-size: var(--opfico-fs-sm);
+  font-weight: var(--opfico-weight-regular);
+  color: var(--opfico-text-secondary);
+  line-height: var(--opfico-lh-snug);
+}
+
+.opfico-checkbox__label a {
+  font-weight: var(--opfico-weight);
+}

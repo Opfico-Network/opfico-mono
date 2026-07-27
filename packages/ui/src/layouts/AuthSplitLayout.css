@@ -1,0 +1,160 @@
+.opfico-auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--opfico-bg-form);
+}
+
+.opfico-auth-layout__form-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: var(--opfico-panel-pad);
+  background: var(--opfico-bg-form);
+}
+
+.opfico-auth-layout__form {
+  width: 100%;
+  max-width: var(--opfico-form-max);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.opfico-auth-layout__footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.opfico-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.opfico-auth-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.opfico-auth-form__row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.opfico-auth-form__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+  text-align: center;
+  font-size: var(--opfico-fs-sm);
+  font-weight: var(--opfico-weight);
+  letter-spacing: var(--opfico-tracking);
+  line-height: var(--opfico-lh-normal);
+  color: var(--opfico-text-secondary);
+}
+
+.opfico-auth-form__links a {
+  font-weight: var(--opfico-weight);
+  letter-spacing: var(--opfico-tracking);
+}
+
+.opfico-auth-form__hint {
+  margin: 0;
+  font-size: var(--opfico-fs-sm);
+  font-weight: var(--opfico-weight-regular);
+  letter-spacing: var(--opfico-tracking);
+  line-height: var(--opfico-lh-normal);
+  color: var(--opfico-jakarta-soft);
+  text-align: left;
+}
+
+.opfico-auth-form__hint strong,
+.opfico-auth-form__hint .opfico-resend {
+  color: var(--opfico-link);
+  font-weight: var(--opfico-weight);
+  letter-spacing: var(--opfico-tracking);
+}
+
+.opfico-auth-form__hint .opfico-resend--wait {
+  color: #f97316;
+}
+
+.opfico-link-btn {
+  color: var(--opfico-link);
+  font-size: var(--opfico-fs-sm);
+  font-weight: var(--opfico-weight);
+  letter-spacing: var(--opfico-tracking);
+  line-height: var(--opfico-lh-normal);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.opfico-link-btn:hover {
+  color: var(--opfico-link-hover);
+}
+
+@media (max-width: 1024px) {
+  .opfico-auth-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .opfico-auth-layout > .opfico-brand-panel {
+    order: 2;
+  }
+
+  .opfico-auth-layout__form-panel {
+    order: 1;
+    min-height: min(100dvh, auto);
+  }
+
+  .opfico-auth-layout__form {
+    margin: 0 auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .opfico-auth-layout__footer {
+    margin-top: 2rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .opfico-brand-panel__features {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .opfico-auth-layout__form-panel {
+    padding: 2rem 2.5rem 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .opfico-auth-layout__form-panel {
+    padding: 1.25rem 1.1rem 2rem;
+  }
+
+  .opfico-auth-form__row {
+    flex-wrap: wrap;
+  }
+
+  .opfico-auth-form__row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1440px) {
+  .opfico-auth-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}

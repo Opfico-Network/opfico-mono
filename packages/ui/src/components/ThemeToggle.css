@@ -1,0 +1,31 @@
+.opfico-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid var(--opfico-border);
+  border-radius: var(--opfico-radius-btn);
+  background: var(--opfico-bg-form);
+}
+
+.opfico-theme-toggle__btn {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--opfico-radius-btn);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--opfico-text-muted);
+  transition:
+    background-color var(--opfico-transition),
+    color var(--opfico-transition);
+}
+
+.opfico-theme-toggle__btn.is-active {
+  background: var(--opfico-bg-muted);
+  color: var(--opfico-text-primary);
+}
+
+.opfico-theme-toggle__btn:hover {
+  color: var(--opfico-text-primary);
+}

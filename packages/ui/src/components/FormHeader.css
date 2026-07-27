@@ -1,0 +1,60 @@
+.opfico-form-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-bottom: 1.75rem;
+}
+
+.opfico-form-header__title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.opfico-form-header__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 3px;
+  background: var(--opfico-red);
+  color: #fff;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.opfico-form-header__icon svg {
+  display: block;
+  width: 1.35rem !important;
+  height: 1.35rem !important;
+  max-width: none;
+  margin: 0;
+}
+
+.opfico-form-header__title {
+  margin: 0;
+  font-family: var(--opfico-font);
+  font-size: clamp(1.65rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: var(--opfico-tracking);
+  line-height: 1.12;
+  color: var(--opfico-text-display);
+}
+
+.opfico-accent-period {
+  color: var(--opfico-red);
+}
+
+.opfico-form-header__subtitle {
+  margin: 0 0 0 calc(3.5rem + 1rem);
+  font-family: var(--opfico-font);
+  font-size: 0.875rem;
+  font-weight: var(--opfico-weight-regular);
+  color: var(--opfico-jakarta-soft);
+  line-height: var(--opfico-lh-snug);
+  letter-spacing: var(--opfico-tracking);
+  max-width: 34ch;
+}

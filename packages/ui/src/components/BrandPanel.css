@@ -1,0 +1,165 @@
+.opfico-brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding: var(--opfico-panel-pad);
+  background: var(--opfico-navy);
+  color: var(--opfico-text-on-dark);
+  overflow: hidden;
+}
+
+.opfico-brand-panel__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 5vh, 3.25rem);
+  max-width: 560px;
+}
+
+.opfico-brand-panel__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: inherit;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.opfico-brand-panel__logo {
+  height: clamp(3rem, 5.5vw, 3.75rem);
+  width: auto;
+}
+
+.opfico-brand-panel__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.opfico-brand-panel__headline {
+  margin: 0;
+  font-family: var(--opfico-font-display);
+  font-size: var(--opfico-fs-hero);
+  font-weight: var(--opfico-weight-display);
+  letter-spacing: var(--opfico-tracking-display);
+  line-height: var(--opfico-lh-display);
+  max-width: 13ch;
+  font-synthesis: none;
+}
+
+.opfico-brand-panel__subheadline {
+  margin: 0.85rem 0 0;
+  max-width: 36ch;
+  font-size: var(--opfico-fs-sm);
+  font-weight: var(--opfico-weight);
+  color: var(--opfico-text-on-dark-muted);
+  line-height: var(--opfico-lh-snug);
+  letter-spacing: var(--opfico-tracking);
+}
+
+.opfico-brand-panel__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem 1.5rem;
+}
+
+.opfico-brand-panel__feature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.opfico-brand-panel__feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 3px;
+  background: var(--opfico-navy-icon);
+  color: var(--opfico-red);
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.opfico-brand-panel__feature-icon > svg {
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+
+.opfico-brand-panel__feature h3 {
+  margin: 0 0 0.15rem;
+  font-size: var(--opfico-fs-sm);
+  font-weight: var(--opfico-weight);
+  letter-spacing: var(--opfico-tracking);
+  line-height: var(--opfico-lh-normal);
+  color: var(--opfico-text-on-dark);
+}
+
+.opfico-brand-panel__feature p {
+  margin: 0;
+  font-size: var(--opfico-fs-xs);
+  font-weight: var(--opfico-weight-regular);
+  color: var(--opfico-text-on-dark-muted);
+  line-height: var(--opfico-lh-normal);
+  letter-spacing: var(--opfico-tracking);
+}
+
+.opfico-brand-panel__wave {
+  position: absolute;
+  left: -8%;
+  right: -10%;
+  bottom: -8%;
+  height: 48%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.opfico-brand-panel__wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 1024px) {
+  .opfico-brand-panel {
+    min-height: auto;
+    padding: 1.75rem 1.5rem 2.25rem;
+  }
+
+  .opfico-brand-panel__inner {
+    gap: 1.5rem;
+    max-width: none;
+  }
+
+  .opfico-brand-panel__headline {
+    max-width: none;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .opfico-brand-panel__features {
+    gap: 1rem 1.25rem;
+  }
+
+  .opfico-brand-panel__wave {
+    height: 55%;
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 640px) {
+  .opfico-brand-panel__features {
+    grid-template-columns: 1fr;
+  }
+
+  .opfico-brand-panel__wave {
+    display: none;
+  }
+}

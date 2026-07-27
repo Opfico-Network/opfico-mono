@@ -1,0 +1,42 @@
+.opfico-otp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.opfico-otp__row {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: space-between;
+}
+
+.opfico-otp__cell {
+  width: clamp(2.5rem, 12vw, 3.25rem);
+  height: clamp(2.75rem, 12vw, 3.5rem);
+  border: 2px solid #e8e8e8;
+  border-radius: var(--opfico-radius, 3px);
+  background: var(--opfico-input-bg);
+  text-align: center;
+  font-family: var(--opfico-font);
+  font-size: 1.125rem;
+  font-weight: var(--opfico-weight);
+  letter-spacing: var(--opfico-tracking);
+  line-height: var(--opfico-lh-normal);
+  color: var(--opfico-jakarta);
+  transition:
+    border-color var(--opfico-transition),
+    box-shadow var(--opfico-transition);
+}
+
+.opfico-otp__cell:focus {
+  border-color: rgba(255, 59, 48, 0.45);
+  box-shadow: var(--opfico-focus-ring);
+  outline: none;
+}
+
+@media (max-width: 380px) {
+  .opfico-otp__row {
+    gap: 0.4rem;
+  }
+}

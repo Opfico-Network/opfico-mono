@@ -1,0 +1,18 @@
+.opfico-trust {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: var(--opfico-text-muted);
+  font-size: var(--opfico-fs-xs);
+  font-weight: var(--opfico-weight-regular);
+  text-align: center;
+}
+
+.opfico-trust__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 3px;
+  background: var(--opfico-success);
+  color: #fff;
+}

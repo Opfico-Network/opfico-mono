@@ -1,0 +1,50 @@
+.opfico-select {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 50px;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 2px solid #e8e8e8;
+  border-radius: var(--opfico-radius, 3px);
+  background: #ffffff;
+  box-sizing: border-box;
+  position: relative;
+  transition:
+    border-color var(--opfico-transition),
+    box-shadow var(--opfico-transition);
+}
+
+.opfico-select:focus-within {
+  border-color: rgba(255, 59, 48, 0.45);
+  box-shadow: var(--opfico-focus-ring);
+}
+
+.opfico-select__input {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--opfico-font);
+  color: var(--opfico-jakarta-soft);
+  font-size: var(--opfico-fs-md);
+  font-weight: var(--opfico-weight-regular);
+  letter-spacing: var(--opfico-tracking);
+  padding: 0.7rem 1.5rem 0.7rem 0;
+  cursor: pointer;
+}
+
+.opfico-select__input:invalid,
+.opfico-select__input option[value=''] {
+  color: var(--opfico-jakarta-soft);
+}
+
+.opfico-select__chevron {
+  position: absolute;
+  right: 0.85rem;
+  display: inline-flex;
+  color: var(--opfico-jakarta-soft);
+  pointer-events: none;
+}

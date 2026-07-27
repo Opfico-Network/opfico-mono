@@ -1,0 +1,196 @@
+.network-orbit {
+  --orbit-duration: 56s;
+  --orbit-count: 7;
+  --orbit-radius: min(226px, 42vw);
+  position: relative;
+  width: min(100%, 540px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.network-orbit__glow {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 59, 48, 0.2) 0%, rgba(255, 59, 48, 0) 70%);
+  filter: blur(10px);
+  animation: network-orbit-glow 4.5s ease-in-out infinite;
+  z-index: 0;
+}
+
+.network-orbit__ring {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: 1px dashed rgba(148, 163, 184, 0.4);
+  animation: network-orbit-spin var(--orbit-duration) linear infinite;
+  z-index: 1;
+}
+
+.network-orbit__ring--mid {
+  inset: 18%;
+  border-style: solid;
+  border-color: rgba(255, 59, 48, 0.12);
+  animation-duration: 72s;
+  animation-direction: reverse;
+}
+
+.network-orbit__ring--inner {
+  inset: 28%;
+  border-color: rgba(148, 163, 184, 0.28);
+  animation-duration: 42s;
+}
+
+.network-orbit__core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.network-orbit__circle {
+  width: 30%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 14px 36px rgba(255, 59, 48, 0.22);
+  animation: network-orbit-pulse 3.8s ease-in-out infinite;
+}
+
+.network-orbit__satellites {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  animation: network-orbit-spin var(--orbit-duration) linear infinite;
+}
+
+.network-orbit__item {
+  --slot: calc(var(--i) * (360deg / var(--orbit-count)));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7.5rem;
+  /* Place on ring */
+  transform: translate(-50%, -50%) rotate(var(--slot)) translateY(calc(-1 * var(--orbit-radius)));
+}
+
+.network-orbit__item-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 7.5rem;
+  text-align: center;
+  /* Cancel placement angle + parent spin so labels stay upright & readable */
+  transform: rotate(calc(var(--slot) * -1));
+  animation: network-orbit-counter var(--orbit-duration) linear infinite;
+}
+
+.network-orbit__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--opfico-red);
+  border: 1px solid #eee;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.network-orbit__icon > svg {
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+
+.network-orbit__icon.is-filled {
+  background: var(--opfico-red);
+  color: #fff;
+  border-color: var(--opfico-red);
+}
+
+.network-orbit__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: var(--opfico-tracking);
+  color: #4b5563;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@keyframes network-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes network-orbit-counter {
+  from {
+    transform: rotate(calc(var(--slot) * -1));
+  }
+  to {
+    transform: rotate(calc(var(--slot) * -1 - 360deg));
+  }
+}
+
+@keyframes network-orbit-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes network-orbit-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-orbit__glow,
+  .network-orbit__ring,
+  .network-orbit__circle,
+  .network-orbit__satellites,
+  .network-orbit__item-inner {
+    animation: none;
+  }
+
+  .network-orbit__item-inner {
+    transform: rotate(calc(var(--slot) * -1));
+  }
+}
+
+@media (max-width: 640px) {
+  .network-orbit__label {
+    display: none;
+  }
+
+  .network-orbit__item {
+    width: 2.5rem;
+  }
+
+  .network-orbit__item-inner {
+    width: auto;
+  }
+
+  .network-orbit__circle {
+    width: 34%;
+  }
+}

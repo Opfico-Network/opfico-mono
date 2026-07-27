@@ -1,0 +1,213 @@
+/* [project]/apps/website/src/components/NetworkOrbit.css [app-client] (css) */
+.network-orbit {
+  --orbit-duration: 56s;
+  --orbit-count: 7;
+  --orbit-radius: min(226px, 42vw);
+  aspect-ratio: 1;
+  width: min(100%, 540px);
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+.network-orbit__glow {
+  filter: blur(10px);
+  z-index: 0;
+  background: radial-gradient(circle, rgba(255, 59, 48, .2) 0%, rgba(255, 59, 48, 0) 70%);
+  border-radius: 50%;
+  animation: 4.5s ease-in-out infinite network-orbit-glow;
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 22%;
+  right: 22%;
+}
+
+.network-orbit__ring {
+  animation: network-orbit-spin var(--orbit-duration) linear infinite;
+  z-index: 1;
+  border: 1px dashed rgba(148, 163, 184, .4);
+  border-radius: 50%;
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 10%;
+  right: 10%;
+}
+
+.network-orbit__ring--mid {
+  border-style: solid;
+  border-color: rgba(255, 59, 48, .12);
+  animation-duration: 72s;
+  animation-direction: reverse;
+  top: 18%;
+  bottom: 18%;
+  left: 18%;
+  right: 18%;
+}
+
+.network-orbit__ring--inner {
+  border-color: rgba(148, 163, 184, .28);
+  animation-duration: 42s;
+  top: 28%;
+  bottom: 28%;
+  left: 28%;
+  right: 28%;
+}
+
+.network-orbit__core {
+  z-index: 4;
+  pointer-events: none;
+  place-items: center;
+  display: grid;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.network-orbit__circle {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: none;
+  border-radius: 50%;
+  width: 30%;
+  height: auto;
+  animation: 3.8s ease-in-out infinite network-orbit-pulse;
+  box-shadow: 0 14px 36px rgba(255, 59, 48, .22);
+}
+
+.network-orbit__satellites {
+  z-index: 3;
+  animation: network-orbit-spin var(--orbit-duration) linear infinite;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.network-orbit__item {
+  --slot: calc(var(--i) * (360deg / var(--orbit-count)));
+  width: 7.5rem;
+  transform: translate(-50%, -50%) rotate(var(--slot)) translateY(calc(-1 * var(--orbit-radius)));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.network-orbit__item-inner {
+  text-align: center;
+  width: 7.5rem;
+  transform: rotate(calc(var(--slot) * -1));
+  animation: network-orbit-counter var(--orbit-duration) linear infinite;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  display: flex;
+}
+
+.network-orbit__icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  color: var(--opfico-red);
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  line-height: 0;
+  display: inline-flex;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .08);
+}
+
+.network-orbit__icon > svg {
+  max-width: none;
+  margin: 0;
+  display: block;
+}
+
+.network-orbit__icon.is-filled {
+  background: var(--opfico-red);
+  color: #fff;
+  border-color: var(--opfico-red);
+}
+
+.network-orbit__label {
+  letter-spacing: var(--opfico-tracking);
+  color: #4b5563;
+  white-space: nowrap;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@keyframes network-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes network-orbit-counter {
+  from {
+    transform: rotate(calc(var(--slot) * -1));
+  }
+
+  to {
+    transform: rotate(calc(var(--slot) * -1 - 360deg));
+  }
+}
+
+@keyframes network-orbit-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes network-orbit-glow {
+  0%, 100% {
+    opacity: .7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-orbit__glow, .network-orbit__ring, .network-orbit__circle, .network-orbit__satellites, .network-orbit__item-inner {
+    animation: none;
+  }
+
+  .network-orbit__item-inner {
+    transform: rotate(calc(var(--slot) * -1));
+  }
+}
+
+@media (max-width: 640px) {
+  .network-orbit__label {
+    display: none;
+  }
+
+  .network-orbit__item {
+    width: 2.5rem;
+  }
+
+  .network-orbit__item-inner {
+    width: auto;
+  }
+
+  .network-orbit__circle {
+    width: 34%;
+  }
+}
+
+/*# sourceMappingURL=apps_website_src_components_NetworkOrbit_css_bad6b30c._.single.css.map*/

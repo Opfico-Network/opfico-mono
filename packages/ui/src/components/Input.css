@@ -1,0 +1,96 @@
+.opfico-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.opfico-field__label {
+  font-family: var(--opfico-font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: var(--opfico-tracking);
+  line-height: 21px;
+  color: #6e6a6a;
+}
+
+.opfico-field__control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 50px;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 2px solid #e8e8e8;
+  border-radius: var(--opfico-radius, 3px);
+  background: #ffffff;
+  box-sizing: border-box;
+  transition:
+    border-color var(--opfico-transition),
+    box-shadow var(--opfico-transition);
+}
+
+.opfico-field__control:focus-within {
+  border-color: rgba(255, 59, 48, 0.45);
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.12);
+}
+
+.opfico-field__control--error {
+  border-color: var(--opfico-red);
+}
+
+.opfico-field__left-icon,
+.opfico-field__right-btn {
+  color: #bdbdbd;
+}
+
+.opfico-field__left-icon svg,
+.opfico-field__right-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.opfico-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font-family: var(--opfico-font);
+  color: #909090;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: var(--opfico-tracking);
+  line-height: 21px;
+  padding: 0;
+}
+
+.opfico-field__input::placeholder {
+  color: #909090;
+  font-family: var(--opfico-font);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.opfico-field__right-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.opfico-field__right-btn:hover {
+  color: #909090;
+}
+
+.opfico-field__right-btn:focus-visible {
+  box-shadow: none;
+}
+
+.opfico-field__error {
+  font-family: var(--opfico-font);
+  font-size: 0.75rem;
+  color: var(--opfico-red);
+}

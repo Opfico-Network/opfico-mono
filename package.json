@@ -1,0 +1,27 @@
+{
+  "name": "opfico-network",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n website,manager,protocol,docs,insights -c blue,magenta,cyan,green,yellow \"npm:dev:website\" \"npm:dev:manager\" \"npm:dev:protocol\" \"npm:dev:docs\" \"npm:dev:insights\"",
+    "dev:website": "npm run dev -w @opfico/website",
+    "dev:manager": "npm run dev -w @opfico/liquidity-manager",
+    "dev:protocol": "npm run dev -w @opfico/liquidity-protocol",
+    "dev:docs": "npm run dev -w @opfico/docs",
+    "dev:insights": "npm run dev -w @opfico/insights",
+    "build": "npm run build -w @opfico/ui && npm run build -w @opfico/website && npm run build -w @opfico/liquidity-manager && npm run build -w @opfico/liquidity-protocol && npm run build -w @opfico/docs && npm run build -w @opfico/insights",
+    "build:website": "npm run build -w @opfico/website",
+    "build:manager": "npm run build -w @opfico/ui && npm run build -w @opfico/liquidity-manager",
+    "build:protocol": "npm run build -w @opfico/ui && npm run build -w @opfico/liquidity-protocol",
+    "build:docs": "npm run build -w @opfico/ui && npm run build -w @opfico/docs",
+    "build:insights": "npm run build -w @opfico/ui && npm run build -w @opfico/insights"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.4",
+    "playwright": "^1.62.0"
+  }
+}

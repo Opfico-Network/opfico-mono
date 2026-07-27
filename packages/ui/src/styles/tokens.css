@@ -1,0 +1,143 @@
+:root {
+  /* Brand */
+  --opfico-red: #ff3b30;
+  --opfico-red-hover: #e6352b;
+  --opfico-red-soft: rgba(255, 59, 48, 0.12);
+  --opfico-navy: #050a14;
+  --opfico-navy-elevated: #0c1424;
+  --opfico-navy-icon: #141c2e;
+
+  /* Surfaces */
+  --opfico-bg-form: #ffffff;
+  --opfico-bg-muted: #f4f7fb;
+  --opfico-bg-info: #eef5ff;
+  --opfico-border: #e8e8e8;
+  --opfico-border-strong: #dddddd;
+  --opfico-input-border: #e8e8e8;
+  --opfico-input-border-width: 2px;
+
+  /* UI text (controls, nav, labels) */
+  --opfico-text-primary: #0f172a;
+  --opfico-text-secondary: #4b5563;
+  --opfico-text-muted: #909090;
+  --opfico-text-label: #6e6a6a;
+  --opfico-text-display: #0a0a0a;
+  --opfico-text-on-dark: #ffffff;
+  --opfico-text-on-dark-muted: #94a3b8;
+
+  /* Body / paragraph copy colors */
+  --opfico-jakarta: #6e6a6a;
+  --opfico-jakarta-soft: #909090;
+  --opfico-jakarta-muted: #a9a5a5;
+  --opfico-link: #2563eb;
+  --opfico-link-hover: #1d4ed8;
+  --opfico-success: #22c55e;
+
+  /* Controls */
+  --opfico-input-bg: #ffffff;
+  --opfico-input-height: 50px;
+  --opfico-button-height: 52px;
+  /* All UI chrome: hard cap 3px — serious, not curvy */
+  --opfico-radius: 3px;
+  --opfico-radius-btn: 3px;
+  --opfico-radius-input: 3px;
+  --opfico-radius-sm: 3px;
+  --opfico-radius-md: 3px;
+  --opfico-radius-lg: 3px;
+  --opfico-radius-pill: 3px;
+  --opfico-focus-ring: 0 0 0 3px rgba(255, 59, 48, 0.18);
+
+  /* Type — Questrial for all UI; Cabrisa only for titles (letters); JetBrains Mono for code */
+  --opfico-font: 'Questrial', system-ui, -apple-system, sans-serif;
+  --opfico-font-display: 'Cabrisa', 'Questrial', system-ui, sans-serif;
+  --opfico-font-numeric: 'Questrial', system-ui, -apple-system, sans-serif;
+  --opfico-font-mono: 'JetBrains Mono', 'SF Mono', 'Menlo', ui-monospace, monospace;
+  --opfico-weight: 600;
+  --opfico-weight-regular: 400;
+  --opfico-weight-display: 300;
+  /*
+   * Tracking as optical width:
+   * display = condensed · body = neutral · overline = expanded · micro = ultra-wide
+   */
+  --opfico-tracking: 0.02em;
+  --opfico-tracking-tight: 0.01em;
+  --opfico-tracking-nav: 0.01em;
+  --opfico-tracking-display: -0.055em;
+  --opfico-tracking-display-tight: -0.07em;
+  --opfico-tracking-wide: 0.08em;
+  --opfico-tracking-overline: 0.14em;
+  --opfico-tracking-micro: 0.2em;
+  --opfico-tracking-value: -0.02em; /* KPI / quote figures */
+  --opfico-tracking-title: -0.015em; /* row / list titles */
+  /* Type scale — prefer these over ad-hoc rem crumbs */
+  --opfico-fs-micro: 0.625rem; /* 10px — ultra kickers */
+  --opfico-fs-xs: 0.75rem; /* 12px — labels / captions floor */
+  --opfico-fs-sm: 0.875rem; /* 14px — UI copy */
+  --opfico-fs-md: 0.9375rem; /* 15px — values / emphasis */
+  --opfico-fs-base: 1rem; /* 16px — default body */
+  --opfico-fs-lg: 1.125rem; /* 18px — section titles */
+  --opfico-fs-page: 1.375rem; /* 22px — app page titles */
+  --opfico-fs-display: clamp(1.45rem, 1.9vw, 1.75rem); /* stacked page titles */
+  --opfico-fs-xl: 1.5rem;
+  --opfico-fs-2xl: 1.75rem;
+  --opfico-fs-3xl: 2.25rem;
+  --opfico-fs-hero: clamp(1.9rem, 2.5vw, 2.75rem);
+  --opfico-lh-tight: 21px;
+  --opfico-lh-snug: 21px;
+  --opfico-lh-normal: 21px;
+  --opfico-lh-display: 0.98;
+
+  /* Spacing */
+  --opfico-space-1: 0.25rem;
+  --opfico-space-2: 0.5rem;
+  --opfico-space-3: 0.75rem;
+  --opfico-space-4: 1rem;
+  --opfico-space-5: 1.25rem;
+  --opfico-space-6: 1.5rem;
+  --opfico-space-7: 2rem;
+  --opfico-space-8: 2.5rem;
+  --opfico-space-9: 3rem;
+  --opfico-space-10: 4rem;
+
+  /* Layout */
+  --opfico-form-max: 420px;
+  --opfico-panel-pad: clamp(1.5rem, 4vw, 3.5rem);
+  --opfico-transition: 160ms ease;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --opfico-bg-form: #0b1220;
+  --opfico-bg-muted: #121a2b;
+  --opfico-bg-info: #132033;
+  --opfico-border: #243044;
+  --opfico-border-strong: #334155;
+  --opfico-input-border: #243044;
+  --opfico-text-primary: #f8fafc;
+  --opfico-text-secondary: #cbd5e1;
+  --opfico-text-muted: #a9a5a5;
+  --opfico-text-label: #c4c0c0;
+  --opfico-text-display: #f8fafc;
+  --opfico-jakarta: #c4c0c0;
+  --opfico-jakarta-soft: #a9a5a5;
+  --opfico-jakarta-muted: #8f8b8b;
+  --opfico-input-bg: #0f172a;
+  --opfico-link: #60a5fa;
+  --opfico-link-hover: #93c5fd;
+  color-scheme: dark;
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --opfico-form-max: 440px;
+    --opfico-panel-pad: 4rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --opfico-form-max: 480px;
+    --opfico-fs-hero: 2.75rem;
+  }
+}
